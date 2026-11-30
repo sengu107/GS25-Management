@@ -16,6 +16,7 @@ namespace LastTermC_.GUI
         private ToolStripMenuItem mnuNhanSu = null!;
         private ToolStripSeparator sepHeThong = null!;
         private ToolStripStatusLabel lblNguoiDung = null!;
+        private object pOSToolStripMenuItem;
 
         protected override void OnLoad(EventArgs e)
         {
@@ -48,8 +49,10 @@ namespace LastTermC_.GUI
             menuStrip1.Items.Insert(0, mnuHeThong);
             menuStrip1.Items.Insert(1, mnuNhanSu);
 
-            // menu POS da co san tren frmMain -> mo frmPOS trong MDI
-            pOSToolStripMenuItem.Click += (s, e) => MoForm<frmPOS>();
+            // Them menu POS vao menu Ban Hang
+            bánHàngToolStripMenuItem.DropDownItems.Add(
+                new ToolStripMenuItem("POS", null, (s, e) => MoForm<frmPOS>())
+            );
 
             lblNguoiDung = new ToolStripStatusLabel();
             StatusStrip status = new StatusStrip();
