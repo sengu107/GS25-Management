@@ -25,7 +25,9 @@ namespace LastTermC_.GUI
         {
             try
             {
+                dgvDanhMuc.AutoGenerateColumns = true;
                 bindingSource1.DataSource = DanhMucSanPhamBUS.TraCuuDanhMuc(txtTimKiem.Text.Trim());
+                dgvDanhMuc.DataSource = bindingSource1;
             }
             catch (Exception ex)
             {
@@ -39,8 +41,9 @@ namespace LastTermC_.GUI
             lblSoDanhMuc.Text = bindingSource1.Count + " danh mục";
         }
 
-        private DataGridViewColumn Cot(string ten, string tieuDe, float doRong)
+        private DataGridViewColumn? Cot(string ten, string tieuDe, float doRong)
         {
+            if (!dgvDanhMuc.Columns.Contains(ten)) return null;
             DataGridViewColumn c = dgvDanhMuc.Columns[ten]!;
             c.HeaderText = tieuDe;
             c.FillWeight = doRong;
