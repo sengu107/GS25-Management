@@ -53,6 +53,7 @@
             // 
             // label1
             // 
+            label1.Anchor = AnchorStyles.Top;
             label1.AutoSize = true;
             label1.Font = new Font("Segoe UI", 14.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label1.Location = new Point(506, 20);
@@ -95,6 +96,7 @@
             // 
             // txtMaDM
             // 
+            txtMaDM.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             txtMaDM.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
             txtMaDM.Location = new Point(138, 115);
             txtMaDM.Margin = new Padding(2);
@@ -106,6 +108,7 @@
             // 
             // txtTenDM
             // 
+            txtTenDM.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             txtTenDM.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
             txtTenDM.Location = new Point(138, 157);
             txtTenDM.Margin = new Padding(2);
@@ -116,6 +119,7 @@
             // 
             // txtMoTa
             // 
+            txtMoTa.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             txtMoTa.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
             txtMoTa.Location = new Point(138, 205);
             txtMoTa.Margin = new Padding(2);
@@ -180,6 +184,7 @@
             // 
             // txtTimKiem
             // 
+            txtTimKiem.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             txtTimKiem.Location = new Point(447, 57);
             txtTimKiem.Name = "txtTimKiem";
             txtTimKiem.Size = new Size(191, 25);
@@ -189,6 +194,7 @@
             // dgvDanhMuc
             // 
             dgvDanhMuc.AllowUserToAddRows = false;
+            dgvDanhMuc.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             dgvDanhMuc.AutoGenerateColumns = false;
             dgvDanhMuc.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvDanhMuc.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
