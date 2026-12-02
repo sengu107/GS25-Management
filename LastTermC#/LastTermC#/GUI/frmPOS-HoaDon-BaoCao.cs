@@ -17,9 +17,7 @@ namespace LastTermC_.GUI
 {
     public partial class frmPOS : Form
     {
-        // =========================================================
-        // FIELDS
-        // =========================================================
+
 
         private readonly SanPhamBUS _sanPhamBUS = new();
         private readonly BindingList<CartItem> _gioHang = new();
@@ -37,9 +35,7 @@ namespace LastTermC_.GUI
         // Tổng tiền giảm
         private decimal _tienGiam = 0;
 
-        // =========================================================
-        // MODEL GIỎ HÀNG
-        // =========================================================
+        // gio hang
 
         private sealed class CartItem
         {
@@ -52,9 +48,7 @@ namespace LastTermC_.GUI
             public decimal ThanhTien => SoLuong * DonGia;
         }
 
-        // =========================================================
-        // CONSTRUCTOR
-        // =========================================================
+        // khoi tao
 
         public frmPOS()
         {
@@ -62,16 +56,105 @@ namespace LastTermC_.GUI
             TaiTatCaHoaDon();
             CauHinhGiaoDienPOS();
             GanSuKien();
+            txtTimKiemSP.Enter += (_, _) => txtDangNhap = txtTimKiemSP;
+            txtSodienthoai.Enter += (_, _) => txtDangNhap = txtSodienthoai;
+            btnSodienthoai.Click += btnSodienthoai_Click;
+            btnXoamotso.Click += (_, _) => XoaSoLuong(false);
+            btnXoaTat.Click += (_, _) => XoaSoLuong(true);
+            btnXoahoadon.Click += btnXoahoadon_Click;
         }
+        private string _soDienThoaiKhachHang = "";
+        private void btnXoahoadon_Click(object sender, EventArgs e)
+        {
+            if (dgvDanhsachhoadon.CurrentRow == null)
+            {
+                MessageBox.Show("Vui lòng chọn hóa đơn cần xóa!");
+                return;
+            }
 
-        // =========================================================
-        // CẤU HÌNH GIAO DIỆN
-        // =========================================================
+            int maHD = Convert.ToInt32(
+                dgvDanhsachhoadon.CurrentRow
+                .Cells["MaHoaDon"].Value);
 
+            DialogResult result = MessageBox.Show(
+                $"Bạn có chắc chắn muốn xóa hóa đơn #{maHD}?\n\n" +
+                "Lưu ý: Số lượng sản phẩm sẽ KHÔNG được hoàn lại kho.",
+                "Xác nhận xóa hóa đơn",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Warning);
+
+            if (result != DialogResult.Yes)
+                return;
+
+            bool ok = HoaDonBanHangBUS.XoaHoaDon(
+                maHD,
+                out string loi);
+
+            if (ok)
+            {
+                MessageBox.Show("Xóa hóa đơn thành công!");
+
+                TraCuuHoaDon();
+                rtbChitiethoadon.Clear();
+            }
+            else
+            {
+                MessageBox.Show(
+                    "Xóa hóa đơn thất bại: " + loi,
+                    "Lỗi",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+            }
+        }
+        private void XoaSoLuong(bool xoaHet)
+        {
+            if (dtvSanPhamtrongHoaDon.CurrentCell == null ||
+                dtvSanPhamtrongHoaDon.CurrentCell.OwningColumn.Name != "SoLuong")
+                return;
+
+            int idx = dtvSanPhamtrongHoaDon.CurrentCell.RowIndex;
+
+            if (idx < 0 || idx >= _gioHang.Count)
+                return;
+
+            var item = _gioHang[idx];
+
+            string hienTai = item.SoLuong.ToString();
+
+            string moi = xoaHet
+                ? "0"
+                : (hienTai.Length > 1
+                    ? hienTai.Substring(0, hienTai.Length - 1)
+                    : "0");
+
+            item.SoLuong = int.Parse(moi);
+
+            _cartSource.ResetBindings(false);
+            CapNhatTongTien();
+        }
+        private void btnSodienthoai_Click(object sender, EventArgs e)
+        {
+            string sdt = txtSodienthoai.Text.Trim();
+
+            if (string.IsNullOrEmpty(sdt))
+            {
+                _soDienThoaiKhachHang = "";
+                MessageBox.Show("Đã chọn khách vãng lai!");
+                return;
+            }
+
+            if (!System.Text.RegularExpressions.Regex.IsMatch(sdt, @"^0\d{9}$"))
+            {
+                MessageBox.Show("Số điện thoại không hợp lệ!");
+                return;
+            }
+
+            _soDienThoaiKhachHang = sdt;
+
+            MessageBox.Show("Đã thêm SĐT vào hóa đơn!");
+        }
         private void CauHinhGiaoDienPOS()
         {
-            Text = "GS25 – Điểm bán hàng (POS)";
-            StartPosition = FormStartPosition.CenterScreen;
 
             // Danh sách sản phẩm trong kho
             dtvSanPhamtrongKhoHang.AutoGenerateColumns = true;
@@ -119,15 +202,45 @@ namespace LastTermC_.GUI
 
             // Bàn phím số
             foreach (var btn in new[]
-            {
-                btnso0, btnso1, btnso2, btnso3, btnso4,
-                btnso5, btnso6, btnso7, btnso8, btnso9
-            })
+                {
+                    btnso0, btnso1, btnso2, btnso3, btnso4,
+                    btnso5, btnso6, btnso7, btnso8, btnso9
+                })
             {
                 btn.Click += (_, _) =>
-                    TangSoLuong(int.Parse(btn.Text));
-            }
+                {
+                    string so = btn.Text;
 
+                    // 1. Nếu đang nhập TextBox
+                    if (txtDangNhap != null && !txtDangNhap.IsDisposed)
+                    {
+                        int viTri = txtDangNhap.SelectionStart;
+
+                        txtDangNhap.Text =
+                            txtDangNhap.Text.Insert(viTri, so);
+
+                        txtDangNhap.SelectionStart = viTri + so.Length;
+
+                        txtDangNhap.Focus();
+                        return;
+                    }
+
+                    // 2. Nếu đang chọn ô số lượng trong giỏ hàng
+                    if (dtvSanPhamtrongHoaDon.CurrentCell != null &&
+                        dtvSanPhamtrongHoaDon.CurrentCell.OwningColumn.Name == "SoLuong")
+                    {
+                        var cell = dtvSanPhamtrongHoaDon.CurrentCell;
+
+                        string hienTai = cell.Value?.ToString() ?? "";
+
+                        cell.Value = hienTai + so;
+                        return;
+                    }
+
+                    // 3. Mặc định: tăng số lượng sản phẩm
+                    TangSoLuong(int.Parse(so));
+                };
+            }
             // Phương thức thanh toán
             btnTienMat.Click += (_, _) =>
                 ChonPhuongThuc("Tiền mặt", btnTienMat);
@@ -159,7 +272,7 @@ namespace LastTermC_.GUI
         // =========================================================
         // GÁN SỰ KIỆN
         // =========================================================
-
+        private TextBox txtDangNhap = null;
         private void GanSuKien()
         {
             Load += (_, _) => TaiDanhSachSanPham();
@@ -198,9 +311,6 @@ namespace LastTermC_.GUI
             btnTraCuuHoaDon.Click += (_, _) =>
                 TraCuuHoaDon();
 
-            btnchitiethoadon.Click += (_, _) =>
-                XemChiTietHoaDon();
-
             btnXoaHoaDonHoanSP.Click += (_, _) =>
                 HuyHoaDon();
 
@@ -219,6 +329,7 @@ namespace LastTermC_.GUI
                     XemChiTietHoaDonTuDong(maHD);
                 }
             };
+            
 
             // M9 - Thống kê
             btnThongKe.Click += (_, _) => ThongKe();
@@ -262,7 +373,7 @@ namespace LastTermC_.GUI
         // =========================================================
 
         // Tải danh sách sản phẩm
-        
+
         private void TaiDanhSachSanPham(string tuKhoa = "")
         {
             var ds = string.IsNullOrEmpty(tuKhoa)
@@ -672,14 +783,15 @@ namespace LastTermC_.GUI
 
             var tk = TaiKhoanBUS.TaiKhoanHienTai;
 
-            int maNV = 0;
 
-            if (tk?.MaNV != null &&
-                int.TryParse(tk.MaNV, out int _mnv))
+
+            if (tk == null || string.IsNullOrWhiteSpace(tk.MaNV))
             {
-                maNV = _mnv;
+                MessageBox.Show("Không xác định được nhân viên đăng nhập!");
+                return;
             }
 
+            string maNV = tk.MaNV;
             decimal tongTien =
                 _gioHang.Sum(c => c.ThanhTien);
 
@@ -704,7 +816,8 @@ namespace LastTermC_.GUI
                 TienGiam = _tienGiam,
                 ThanhTien = thanhToan,
                 TrangThai = "Đã thanh toán",
-                GhiChu = _phuongThucThanhToan
+                GhiChu = _phuongThucThanhToan,
+                SoDienThoaiKhachHang = _soDienThoaiKhachHang
             };
 
             var chiTiet = _gioHang.Select(c =>
@@ -757,10 +870,11 @@ namespace LastTermC_.GUI
             _danhSachMaGG.Clear();
             _maGGDaApDung.Clear();
             _tienGiam = 0;
-
+            _soDienThoaiKhachHang = "";
+            txtSodienthoai.Clear();
             lblthongtinmagiamgia.Text = "";
             txtNhapMaGiamGia.Clear();
-
+            txtDangNhap = null;
             _cartSource.ResetBindings(false);
 
             CapNhatTongTien();
@@ -1329,6 +1443,11 @@ namespace LastTermC_.GUI
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error);
             }
+        }
+
+        private void textBox1_TextChanged(object sender, EventArgs e)
+        {
+
         }
     }
 }

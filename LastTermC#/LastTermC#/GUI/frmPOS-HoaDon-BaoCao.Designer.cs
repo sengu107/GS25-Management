@@ -31,6 +31,11 @@
             components = new System.ComponentModel.Container();
             tabControl1 = new TabControl();
             tpBanHang = new TabPage();
+            btnXoaTat = new Button();
+            btnXoamotso = new Button();
+            btnSodienthoai = new Button();
+            txtSodienthoai = new TextBox();
+            lblsodienthoai = new Label();
             groupBox1 = new GroupBox();
             lblthongtinmagiamgia = new Label();
             txtNhapMaGiamGia = new TextBox();
@@ -71,7 +76,6 @@
             txttracuuMahoadon = new TextBox();
             btnTraCuuHoaDon = new Button();
             groupBox2 = new GroupBox();
-            btnchitiethoadon = new Button();
             btnXoaHoaDonHoanSP = new Button();
             btnInHoaDon = new Button();
             tpThongkebaocao = new TabPage();
@@ -100,6 +104,7 @@
             dtpTuNgay = new DateTimePicker();
             label5 = new Label();
             baoloi = new ErrorProvider(components);
+            btnXoahoadon = new Button();
             tabControl1.SuspendLayout();
             tpBanHang.SuspendLayout();
             groupBox1.SuspendLayout();
@@ -132,6 +137,11 @@
             // 
             // tpBanHang
             // 
+            tpBanHang.Controls.Add(btnXoaTat);
+            tpBanHang.Controls.Add(btnXoamotso);
+            tpBanHang.Controls.Add(btnSodienthoai);
+            tpBanHang.Controls.Add(txtSodienthoai);
+            tpBanHang.Controls.Add(lblsodienthoai);
             tpBanHang.Controls.Add(groupBox1);
             tpBanHang.Controls.Add(btnXoaSP);
             tpBanHang.Controls.Add(btnThemSP);
@@ -160,6 +170,53 @@
             tpBanHang.TabIndex = 0;
             tpBanHang.Text = "BÁN HÀNG";
             tpBanHang.UseVisualStyleBackColor = true;
+            // 
+            // btnXoaTat
+            // 
+            btnXoaTat.Font = new Font("Segoe UI", 20F);
+            btnXoaTat.Location = new Point(990, 472);
+            btnXoaTat.Name = "btnXoaTat";
+            btnXoaTat.Size = new Size(94, 78);
+            btnXoaTat.TabIndex = 48;
+            btnXoaTat.Text = "C";
+            btnXoaTat.UseVisualStyleBackColor = true;
+            // 
+            // btnXoamotso
+            // 
+            btnXoamotso.Font = new Font("Segoe UI", 20F);
+            btnXoamotso.Location = new Point(1231, 472);
+            btnXoamotso.Name = "btnXoamotso";
+            btnXoamotso.Size = new Size(94, 78);
+            btnXoamotso.TabIndex = 47;
+            btnXoamotso.Text = "⌫";
+            btnXoamotso.UseVisualStyleBackColor = true;
+            // 
+            // btnSodienthoai
+            // 
+            btnSodienthoai.Location = new Point(1400, 82);
+            btnSodienthoai.Name = "btnSodienthoai";
+            btnSodienthoai.Size = new Size(94, 29);
+            btnSodienthoai.TabIndex = 46;
+            btnSodienthoai.Text = "Thêm SDT";
+            btnSodienthoai.UseVisualStyleBackColor = true;
+            btnSodienthoai.Click += btnSodienthoai_Click;
+            // 
+            // txtSodienthoai
+            // 
+            txtSodienthoai.Location = new Point(1104, 83);
+            txtSodienthoai.Name = "txtSodienthoai";
+            txtSodienthoai.Size = new Size(289, 27);
+            txtSodienthoai.TabIndex = 45;
+            txtSodienthoai.TextChanged += textBox1_TextChanged;
+            // 
+            // lblsodienthoai
+            // 
+            lblsodienthoai.AutoSize = true;
+            lblsodienthoai.Location = new Point(957, 86);
+            lblsodienthoai.Name = "lblsodienthoai";
+            lblsodienthoai.Size = new Size(105, 20);
+            lblsodienthoai.TabIndex = 44;
+            lblsodienthoai.Text = "Số Điện Thoại:";
             // 
             // groupBox1
             // 
@@ -358,18 +415,18 @@
             lblTimkiemSP.AutoSize = true;
             lblTimkiemSP.Location = new Point(957, 44);
             lblTimkiemSP.Name = "lblTimkiemSP";
-            lblTimkiemSP.Size = new Size(141, 20);
+            lblTimkiemSP.Size = new Size(144, 20);
             lblTimkiemSP.TabIndex = 26;
-            lblTimkiemSP.Text = "Tìm Kiếm Sản Phẩm";
+            lblTimkiemSP.Text = "Tìm Kiếm Sản Phẩm:";
             // 
             // dtvSanPhamtrongHoaDon
             // 
             dtvSanPhamtrongHoaDon.BackgroundColor = SystemColors.ButtonHighlight;
             dtvSanPhamtrongHoaDon.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dtvSanPhamtrongHoaDon.Location = new Point(285, 44);
+            dtvSanPhamtrongHoaDon.Location = new Point(403, 44);
             dtvSanPhamtrongHoaDon.Name = "dtvSanPhamtrongHoaDon";
             dtvSanPhamtrongHoaDon.RowHeadersWidth = 51;
-            dtvSanPhamtrongHoaDon.Size = new Size(641, 722);
+            dtvSanPhamtrongHoaDon.Size = new Size(523, 722);
             dtvSanPhamtrongHoaDon.TabIndex = 24;
             // 
             // grbThanhToan
@@ -432,7 +489,7 @@
             dtvSanPhamtrongKhoHang.Location = new Point(8, 44);
             dtvSanPhamtrongKhoHang.Name = "dtvSanPhamtrongKhoHang";
             dtvSanPhamtrongKhoHang.RowHeadersWidth = 51;
-            dtvSanPhamtrongKhoHang.Size = new Size(271, 722);
+            dtvSanPhamtrongKhoHang.Size = new Size(389, 722);
             dtvSanPhamtrongKhoHang.TabIndex = 22;
             // 
             // tpHoaDon
@@ -494,7 +551,7 @@
             gbtracuuhoadon.Controls.Add(label1);
             gbtracuuhoadon.Controls.Add(txttracuuMahoadon);
             gbtracuuhoadon.Controls.Add(btnTraCuuHoaDon);
-            gbtracuuhoadon.Location = new Point(20, 224);
+            gbtracuuhoadon.Location = new Point(20, 186);
             gbtracuuhoadon.Name = "gbtracuuhoadon";
             gbtracuuhoadon.Size = new Size(291, 148);
             gbtracuuhoadon.TabIndex = 2;
@@ -545,25 +602,15 @@
             // 
             // groupBox2
             // 
-            groupBox2.Controls.Add(btnchitiethoadon);
+            groupBox2.Controls.Add(btnXoahoadon);
             groupBox2.Controls.Add(btnXoaHoaDonHoanSP);
             groupBox2.Controls.Add(btnInHoaDon);
             groupBox2.Location = new Point(20, 16);
             groupBox2.Name = "groupBox2";
-            groupBox2.Size = new Size(291, 202);
+            groupBox2.Size = new Size(291, 164);
             groupBox2.TabIndex = 0;
             groupBox2.TabStop = false;
             groupBox2.Text = "Quản lý hoá đơn";
-            // 
-            // btnchitiethoadon
-            // 
-            btnchitiethoadon.BackColor = Color.Gold;
-            btnchitiethoadon.Location = new Point(23, 116);
-            btnchitiethoadon.Name = "btnchitiethoadon";
-            btnchitiethoadon.Size = new Size(250, 29);
-            btnchitiethoadon.TabIndex = 2;
-            btnchitiethoadon.Text = "Xem chi tiết hoá đơn";
-            btnchitiethoadon.UseVisualStyleBackColor = false;
             // 
             // btnXoaHoaDonHoanSP
             // 
@@ -572,7 +619,7 @@
             btnXoaHoaDonHoanSP.Name = "btnXoaHoaDonHoanSP";
             btnXoaHoaDonHoanSP.Size = new Size(250, 29);
             btnXoaHoaDonHoanSP.TabIndex = 1;
-            btnXoaHoaDonHoanSP.Text = "Xoá Hoá Đơn - Hoàn Sản Phẩm";
+            btnXoaHoaDonHoanSP.Text = "Hoàn Sản Phẩm (Xoá Hoá Đơn)";
             btnXoaHoaDonHoanSP.UseVisualStyleBackColor = false;
             // 
             // btnInHoaDon
@@ -850,6 +897,16 @@
             // 
             baoloi.ContainerControl = this;
             // 
+            // btnXoahoadon
+            // 
+            btnXoahoadon.BackColor = Color.Gold;
+            btnXoahoadon.Location = new Point(23, 112);
+            btnXoahoadon.Name = "btnXoahoadon";
+            btnXoahoadon.Size = new Size(250, 29);
+            btnXoahoadon.TabIndex = 2;
+            btnXoahoadon.Text = "Xoá Hoá Đơn ";
+            btnXoahoadon.UseVisualStyleBackColor = false;
+            // 
             // frmPOS
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
@@ -926,7 +983,6 @@
         private Label label1;
         private TextBox txttracuuMahoadon;
         private Button btnTraCuuHoaDon;
-        private Button btnchitiethoadon;
         private Label label3;
         private DataGridView dgvDanhsachhoadon;
         private RichTextBox rtbChitiethoadon;
@@ -956,5 +1012,11 @@
         private DataGridView dgvDoanhThu;
         private Button btnXUATCSV;
         private Button btnXuatEXCEL;
+        private Button btnSodienthoai;
+        private TextBox txtSodienthoai;
+        private Label lblsodienthoai;
+        private Button btnXoamotso;
+        private Button btnXoaTat;
+        private Button btnXoahoadon;
     }
 }

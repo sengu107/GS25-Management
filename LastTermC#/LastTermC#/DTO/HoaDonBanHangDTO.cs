@@ -8,7 +8,7 @@ namespace GS25Management.DTO
     {
         public int MaHoaDon { get; set; }
         public DateTime NgayLap { get; set; }
-        public int MaNhanVien { get; set; }
+        public string MaNhanVien { get; set; }
         public string TenNhanVien { get; set; }  
         public string SoDienThoaiKhachHang { get; set; }  // de null neu la khach vang lai, khong co so dien thoai
         public decimal TongTien { get; set; }          
@@ -19,7 +19,7 @@ namespace GS25Management.DTO
 
         public HoaDonBanHangDTO() { }
 
-        public HoaDonBanHangDTO(int maHoaDon, DateTime ngayLap, int maNhanVien,
+        public HoaDonBanHangDTO(int maHoaDon, DateTime ngayLap, string maNhanVien,
             string soDienThoaiKhachHang, decimal tongTien, decimal tienGiam, decimal thanhTien,
             string trangThai, string ghiChu)
         {

@@ -13,10 +13,7 @@ namespace GS25Management.DAL
     {
         private static readonly string connectionString =
             ConfigurationManager.ConnectionStrings["GS25DB"].ConnectionString;
-
-        // =====================================================
-        // 1. LAP HOA DON
-        // =====================================================
+        //lap hoa don
         public static void LapHoaDon(
             HoaDonBanHangDTO hoaDon,
             List<ChiTietHoaDonDTO> chiTietList,
@@ -306,9 +303,7 @@ namespace GS25Management.DAL
             }
         }
 
-        // =====================================================
-        // 2. TRA CUU HOA DON
-        // =====================================================
+        //tra cuu hoa don
         public static DataTable TraCuuHoaDon(string tuKhoa)
         {
             DataTable dt = new DataTable();
@@ -340,26 +335,20 @@ namespace GS25Management.DAL
             return dt;
         }
 
-        // =====================================================
-        // 3. XOA HOA DON
-        // =====================================================
+      
         public static bool XoaHoaDon(int maHoaDon, out string loi)
         {
             return XoaHoaDonChung(maHoaDon, false, out loi);
         }
 
-        // =====================================================
-        // 4. HUY HOA DON VA HOAN HANG
-        // =====================================================
+        // xoa hoa don hoan hang
         public static bool XoaHoaDonHoanHang(
             int maHoaDon, out string loi)
         {
             return XoaHoaDonChung(maHoaDon, true, out loi);
         }
 
-        // =====================================================
-        // 5. XU LY XOA HOA DON
-        // =====================================================
+        // xu ly hoa don
         private static bool XoaHoaDonChung(
             int maHoaDon,
             bool hoanHang,
