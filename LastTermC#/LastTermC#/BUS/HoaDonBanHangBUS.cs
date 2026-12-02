@@ -5,7 +5,6 @@ using System.Data;
 using System.Linq;
 using GS25Management.DTO;
 using GS25Management.DAL;
-using System.Xml.Linq;
 
 namespace GS25Management.BUS
 {
@@ -21,13 +20,14 @@ namespace GS25Management.BUS
 
             try
             {
-
+                // 1. Kiem tra hoa don
                 if (hoaDon == null)
                 {
                     loi = "Thông tin hóa đơn không hợp lệ.";
                     return false;
                 }
 
+                // 2. Kiem tra chi tiet hoa don
                 if (chiTietList == null || chiTietList.Count == 0)
                 {
                     loi = "Hóa đơn phải có ít nhất một sản phẩm.";
@@ -49,32 +49,49 @@ namespace GS25Management.BUS
                     return false;
                 }
 
-                // tinh tong tien hang truoc khi giam gia
+                // 3. Tinh tong tien hang
                 decimal tongTien = chiTietList.Sum(ct => ct.ThanhTien);
 
-                // kiem tra va tinh tien giam gia
-                decimal tongTienGiam = 0;
-                List<GiamGiaDTO> giamGiaList = new List<GiamGiaDTO>();
-
-                if (danhSachMaGiamGia != null)
+                if (tongTien < 0)
                 {
-                    if (danhSachMaGiamGia.Distinct().Count()
-                        != danhSachMaGiamGia.Count)
+                    loi = "Tổng tiền hóa đơn không hợp lệ.";
+                    return false;
+                }
+
+                // 4. Kiem tra danh sach ma giam gia
+                List<GiamGiaDTO> giamGiaList = new List<GiamGiaDTO>();
+                decimal tongTienGiam = 0;
+
+                if (danhSachMaGiamGia != null &&
+                    danhSachMaGiamGia.Count > 0)
+                {
+                    // Chuan hoa ma: bo khoang trang, viet hoa
+                    List<string> dsMa = danhSachMaGiamGia
+                        .Where(ma => !string.IsNullOrWhiteSpace(ma))
+                        .Select(ma => ma.Trim().ToUpperInvariant())
+                        .ToList();
+
+                    if (dsMa.Count != danhSachMaGiamGia.Count)
+                    {
+                        loi = "Mã giảm giá không hợp lệ.";
+                        return false;
+                    }
+
+                    // Khong cho phep trung ma
+                    if (dsMa.Distinct(StringComparer.OrdinalIgnoreCase).Count()
+                        != dsMa.Count)
                     {
                         loi = "Không được sử dụng trùng mã giảm giá.";
                         return false;
                     }
 
-                    foreach (string ma in danhSachMaGiamGia)
-                    {
-                        if (string.IsNullOrWhiteSpace(ma))
-                        {
-                            loi = "Mã giảm giá không hợp lệ.";
-                            return false;
-                        }
+                    DateTime hienTai = DateTime.Now;
 
-                        // lay thong tin ma giam gia tu DAL
-                        MaGiamGiaDTO maGG = MaGiamGiaDAL.LayMaGiamGia(ma);
+                    foreach (string ma in dsMa)
+                    {
+                        // Lay thong tin ma giam gia
+                        MaGiamGiaDTO? maGG =
+                            MaGiamGiaDAL.LayMaGiamGia(ma);
 
                         if (maGG == null)
                         {
@@ -82,33 +99,37 @@ namespace GS25Management.BUS
                             return false;
                         }
 
-                        // kiem tra trang thai ma giam gia
-                        if (maGG.TrangThai != "Hoạt động")
+                        // Kiem tra trang thai
+                        if (!maGG.TrangThai)
                         {
                             loi = $"Mã giảm giá '{ma}' hiện không hoạt động.";
                             return false;
                         }
 
-                        // kiem tra han su dung cua ma giam gia
-                        DateTime hienTai = DateTime.Now;
-
+                        // Kiem tra thoi han
                         if (hienTai < maGG.NgayBatDau ||
                             hienTai > maGG.NgayKetThuc)
                         {
-                            loi = $"Mã giảm giá '{ma}' đã hết hạn hoặc chưa đến thời gian sử dụng.";
+                            loi = $"Mã giảm giá '{ma}' chưa có hiệu lực hoặc đã hết hạn.";
                             return false;
                         }
 
-                        // kiem tra so luong su dung cua ma giam gia
-                        if (maGG.SoLuong <= 0)
+                        // Kiem tra so luot su dung
+                        if (maGG.SoLuongDaSuDung >= maGG.SoLuong)
                         {
                             loi = $"Mã giảm giá '{ma}' đã hết lượt sử dụng.";
                             return false;
                         }
 
-                        // tinh tien giam gia tuong ung voi ma giam gia
+                        if (tongTien < maGG.DonToiThieu)
+                        {
+                            loi = $"Đơn hàng chưa đạt giá trị tối thiểu {maGG.DonToiThieu:N0} đ để dùng mã '{ma}'.";
+                            return false;
+                        }
+
                         decimal tienGiam = 0;
 
+                        // Ma giam theo phan tram
                         if (maGG.LoaiGiamGia == "PhanTram")
                         {
                             if (maGG.GiaTriGiam <= 0 ||
@@ -118,9 +139,11 @@ namespace GS25Management.BUS
                                 return false;
                             }
 
-                            tienGiam = tongTien * maGG.GiaTriGiam / 100;
+                            tienGiam =
+                                tongTien * maGG.GiaTriGiam / 100;
                         }
-                        else if (maGG.LoaiGiamGia == "TienMat")
+                        // Ma giam tien mat
+                        else if (maGG.LoaiGiamGia == "SoTien")
                         {
                             if (maGG.GiaTriGiam <= 0)
                             {
@@ -136,21 +159,31 @@ namespace GS25Management.BUS
                             return false;
                         }
 
-                        // khong de tien giam lon hon tong tien con lai
+                        if (maGG.GiamToiDa.HasValue)
+                        {
+                            tienGiam = Math.Min(tienGiam, maGG.GiamToiDa.Value);
+                        }
+
+                        // Khong cho tong tien giam vuot qua tong tien hang
                         decimal tienConLai = tongTien - tongTienGiam;
-                        tienGiam = Math.Min(
-                            tienGiam,
-                            tongTien - tongTienGiam);
+                        tienGiam = Math.Min(tienGiam, tienConLai);
+
+                        if (tienGiam <= 0)
+                        {
+                            loi = $"Không thể áp dụng mã giảm giá '{ma}' cho hóa đơn này.";
+                            return false;
+                        }
 
                         tongTienGiam += tienGiam;
 
-                        // them ma giam gia vao danh sach giam gia cua hoa don
-                        giamGiaList.Add(new GiamGiaDTO(
-                            0, ma, tienGiam));
+                        // Luu thong tin ma giam gia ap dung
+                        giamGiaList.Add(
+                            new GiamGiaDTO(0, ma, tienGiam)
+                        );
                     }
                 }
 
-                // gan thong tin tong tien, tien giam va thanh tien vao hoa don
+                // 5. Gan thong tin tien vao hoa don
                 hoaDon.TongTien = tongTien;
                 hoaDon.TienGiam = tongTienGiam;
                 hoaDon.ThanhTien = tongTien - tongTienGiam;
@@ -161,12 +194,13 @@ namespace GS25Management.BUS
                 if (string.IsNullOrEmpty(hoaDon.TrangThai))
                     hoaDon.TrangThai = "Đã thanh toán";
 
-                // goi dal lap hoa don va chi tiet hoa don
+                // 6. Goi DAL de luu hoa don
                 HoaDonBanHangDAL.LapHoaDon(
                     hoaDon,
                     chiTietList,
                     giamGiaList,
-                    out loi);
+                    out loi
+                );
 
                 return string.IsNullOrEmpty(loi);
             }
@@ -177,13 +211,13 @@ namespace GS25Management.BUS
             }
         }
 
-        // tra cuu hoa don theo tu khoa (ma hoa don, ten khach hang, sdt khach hang)
+        // Tra cuu hoa don
         public static DataTable TraCuuHoaDon(string tuKhoa)
         {
             return HoaDonBanHangDAL.TraCuuHoaDon(tuKhoa);
         }
 
-        // xoa hoa don theo ma hoa don
+        // Xoa hoa don
         public static bool XoaHoaDon(int maHoaDon, out string loi)
         {
             if (maHoaDon <= 0)
@@ -196,7 +230,7 @@ namespace GS25Management.BUS
                 maHoaDon, out loi);
         }
 
-        // xoa hoa don hoan hang theo ma hoa don
+        // Xoa hoa don va hoan lai hang
         public static bool XoaHoaDonHoanHang(
             int maHoaDon, out string loi)
         {

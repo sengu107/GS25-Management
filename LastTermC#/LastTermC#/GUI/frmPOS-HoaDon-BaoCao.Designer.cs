@@ -453,6 +453,7 @@
             // 
             // dgvDanhsachhoadon
             // 
+            dgvDanhsachhoadon.BackgroundColor = SystemColors.ButtonHighlight;
             dgvDanhsachhoadon.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvDanhsachhoadon.Location = new Point(343, 43);
             dgvDanhsachhoadon.Name = "dgvDanhsachhoadon";
@@ -771,7 +772,6 @@
             lblSoHoaDon.Size = new Size(168, 35);
             lblSoHoaDon.TabIndex = 8;
             lblSoHoaDon.Text = "Số Hoá Đơn :";
-            lblSoHoaDon.Click += lblSoHoaDon_Click;
             // 
             // lblSoHoaDonDaBan
             // 

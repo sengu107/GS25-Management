@@ -32,10 +32,12 @@ namespace GS25Management.DAL
                     string sql = @"
                         INSERT INTO MaGiamGia
                         (MaGiamGia, TenMaGiamGia, LoaiGiamGia, GiaTriGiam,
-                         NgayBatDau, NgayKetThuc, SoLuong, TrangThai)
+                         DonToiThieu, GiamToiDa, SoLuong, SoLuongDaSuDung,
+                         NgayBatDau, NgayKetThuc, TrangThai, MoTa)
                         VALUES
                         (@ma, @ten, @loai, @giaTri,
-                         @ngayBatDau, @ngayKetThuc, @soLuong, @trangThai)";
+                         @donToiThieu, @giamToiDa, @soLuong, 0,
+                         @ngayBatDau, @ngayKetThuc, @trangThai, @moTa)";
 
                     using (MySqlCommand cmd = new MySqlCommand(sql, conn))
                     {
@@ -43,10 +45,13 @@ namespace GS25Management.DAL
                         cmd.Parameters.AddWithValue("@ten", maGG.TenMaGiamGia);
                         cmd.Parameters.AddWithValue("@loai", maGG.LoaiGiamGia);
                         cmd.Parameters.AddWithValue("@giaTri", maGG.GiaTriGiam);
+                        cmd.Parameters.AddWithValue("@donToiThieu", maGG.DonToiThieu);
+                        cmd.Parameters.AddWithValue("@giamToiDa", (object?)maGG.GiamToiDa ?? DBNull.Value);
                         cmd.Parameters.AddWithValue("@ngayBatDau", maGG.NgayBatDau);
                         cmd.Parameters.AddWithValue("@ngayKetThuc", maGG.NgayKetThuc);
                         cmd.Parameters.AddWithValue("@soLuong", maGG.SoLuong);
-                        cmd.Parameters.AddWithValue("@trangThai", maGG.TrangThai);
+                        cmd.Parameters.AddWithValue("@trangThai", maGG.TrangThai ? 1 : 0);
+                        cmd.Parameters.AddWithValue("@moTa", (object?)maGG.MoTa ?? DBNull.Value);
 
                         cmd.ExecuteNonQuery();
                     }
@@ -83,10 +88,13 @@ namespace GS25Management.DAL
                         SET TenMaGiamGia = @ten,
                             LoaiGiamGia = @loai,
                             GiaTriGiam = @giaTri,
+                            DonToiThieu = @donToiThieu,
+                            GiamToiDa = @giamToiDa,
                             NgayBatDau = @ngayBatDau,
                             NgayKetThuc = @ngayKetThuc,
                             SoLuong = @soLuong,
-                            TrangThai = @trangThai
+                            TrangThai = @trangThai,
+                            MoTa = @moTa
                         WHERE MaGiamGia = @ma";
 
                     using (MySqlCommand cmd = new MySqlCommand(sql, conn))
@@ -95,10 +103,13 @@ namespace GS25Management.DAL
                         cmd.Parameters.AddWithValue("@ten", maGG.TenMaGiamGia);
                         cmd.Parameters.AddWithValue("@loai", maGG.LoaiGiamGia);
                         cmd.Parameters.AddWithValue("@giaTri", maGG.GiaTriGiam);
+                        cmd.Parameters.AddWithValue("@donToiThieu", maGG.DonToiThieu);
+                        cmd.Parameters.AddWithValue("@giamToiDa", (object?)maGG.GiamToiDa ?? DBNull.Value);
                         cmd.Parameters.AddWithValue("@ngayBatDau", maGG.NgayBatDau);
                         cmd.Parameters.AddWithValue("@ngayKetThuc", maGG.NgayKetThuc);
                         cmd.Parameters.AddWithValue("@soLuong", maGG.SoLuong);
-                        cmd.Parameters.AddWithValue("@trangThai", maGG.TrangThai);
+                        cmd.Parameters.AddWithValue("@trangThai", maGG.TrangThai ? 1 : 0);
+                        cmd.Parameters.AddWithValue("@moTa", (object?)maGG.MoTa ?? DBNull.Value);
 
                         if (cmd.ExecuteNonQuery() == 0)
                         {
@@ -207,12 +218,20 @@ namespace GS25Management.DAL
 
                             maGG.MaGiamGia = reader["MaGiamGia"].ToString();
                             maGG.TenMaGiamGia = reader["TenMaGiamGia"].ToString();
-                            maGG.LoaiGiamGia = reader["LoaiGiamGia"].ToString();
+                            maGG.LoaiGiamGia = reader["LoaiGiamGia"].ToString() ?? string.Empty;
                             maGG.GiaTriGiam = Convert.ToDecimal(reader["GiaTriGiam"]);
+                            maGG.DonToiThieu = Convert.ToDecimal(reader["DonToiThieu"]);
+                            maGG.GiamToiDa = reader["GiamToiDa"] == DBNull.Value
+                                ? null
+                                : Convert.ToDecimal(reader["GiamToiDa"]);
                             maGG.NgayBatDau = Convert.ToDateTime(reader["NgayBatDau"]);
                             maGG.NgayKetThuc = Convert.ToDateTime(reader["NgayKetThuc"]);
                             maGG.SoLuong = Convert.ToInt32(reader["SoLuong"]);
-                            maGG.TrangThai = reader["TrangThai"].ToString();
+                            maGG.SoLuongDaSuDung = Convert.ToInt32(reader["SoLuongDaSuDung"]);
+                            maGG.TrangThai = Convert.ToBoolean(reader["TrangThai"]);
+                            maGG.MoTa = reader["MoTa"] == DBNull.Value
+                                ? null
+                                : reader["MoTa"].ToString();
 
                             return maGG;
                         }
@@ -221,6 +240,26 @@ namespace GS25Management.DAL
             }
 
             return null;
+        }
+        public static bool GiamSoLuotDung(string maGiamGia)
+        {
+            using (MySqlConnection conn = new MySqlConnection(connectionString))
+            {
+                conn.Open();
+
+                string sql = @"
+            UPDATE MaGiamGia
+            SET SoLuong = SoLuong - 1
+            WHERE MaGiamGia = @ma
+              AND SoLuong > 0";
+
+                using (MySqlCommand cmd = new MySqlCommand(sql, conn))
+                {
+                    cmd.Parameters.AddWithValue("@ma", maGiamGia);
+
+                    return cmd.ExecuteNonQuery() > 0;
+                }
+            }
         }
     }
 }

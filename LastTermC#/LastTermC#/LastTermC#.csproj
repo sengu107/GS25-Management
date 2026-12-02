@@ -10,6 +10,15 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <EmbeddedResource Update="GUI\frmMain.HeThong.resx">
+      <ManifestResourceName>LastTermC_.GUI.frmMain.HeThong</ManifestResourceName>
+    </EmbeddedResource>
+    <EmbeddedResource Update="GUI\frmMain.KhoHang.resx">
+      <ManifestResourceName>LastTermC_.GUI.frmMain.KhoHang</ManifestResourceName>
+    </EmbeddedResource>
+  </ItemGroup>
+
+  <ItemGroup>
     <PackageReference Include="MySql.Data" Version="26.10.0" />
   </ItemGroup>
 

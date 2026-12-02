@@ -8,8 +8,8 @@ namespace GS25Management.DTO
     {
         public int MaChiTiet { get; set; } // ma chi tiet hoa don, tu sinh
         public int MaHoaDon { get; set; } // ma hoa don, lien ket voi HoaDonBanHangDTO
-        public int MaSanPham { get; set; }
-        public string TenSanPham { get; set; }   
+        public string MaSP { get; set; }
+        public string TenSP { get; set; }
         public int SoLuong { get; set; }
         public decimal DonGia { get; set; }     // so tien truoc khi khuyen mai san pham    
         public decimal GiamGiaSanPham { get; set; } // so tien giam gia tren san pham (khuyen mai san pham)
@@ -18,10 +18,10 @@ namespace GS25Management.DTO
 
         public ChiTietHoaDonDTO() { }
 
-        public ChiTietHoaDonDTO(int maSanPham, string tenSanPham, int soLuong, decimal donGia, decimal giamGiaSanPham = 0)
+        public ChiTietHoaDonDTO(string maSP, string tenSP, int soLuong, decimal donGia, decimal giamGiaSanPham = 0)
         {
-            MaSanPham = maSanPham;
-            TenSanPham = tenSanPham;
+            MaSP = maSP;
+            TenSP = tenSP;
             SoLuong = soLuong;
             DonGia = donGia;
             GiamGiaSanPham = giamGiaSanPham;

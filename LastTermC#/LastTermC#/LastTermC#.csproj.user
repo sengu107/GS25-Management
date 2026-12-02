@@ -1,6 +1,9 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="Current" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
+    <Compile Update="GUI\frmDanhMuc.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Update="GUI\frmDoiMatKhau.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -13,10 +16,19 @@
     <Compile Update="GUI\frmMain.HeThong.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Update="GUI\frmMain.KhoHang.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="GUI\frmNhaCungCap.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Update="GUI\frmNhanVien.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="GUI\frmPOS.cs">
+    <Compile Update="GUI\frmPOS-HoaDon-BaoCao.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="GUI\frmSanPham.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Update="GUI\frmTaiKhoan.cs">
