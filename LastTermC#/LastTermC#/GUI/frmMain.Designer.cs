@@ -31,6 +31,7 @@
             mySqlDataAdapter1 = new MySql.Data.MySqlClient.MySqlDataAdapter();
             menuStrip1 = new MenuStrip();
             bánHàngToolStripMenuItem = new ToolStripMenuItem();
+            quảnLýHoáĐơnToolStripMenuItem = new ToolStripMenuItem();
             menuStrip1.SuspendLayout();
             SuspendLayout();
             // 
@@ -47,24 +48,34 @@
             menuStrip1.Items.AddRange(new ToolStripItem[] { bánHàngToolStripMenuItem });
             menuStrip1.Location = new Point(0, 0);
             menuStrip1.Name = "menuStrip1";
-            menuStrip1.Size = new Size(1589, 28);
+            menuStrip1.Padding = new Padding(5, 2, 0, 2);
+            menuStrip1.Size = new Size(1390, 24);
             menuStrip1.TabIndex = 1;
             menuStrip1.Text = "menuStrip1";
             // 
             // bánHàngToolStripMenuItem
             // 
+            bánHàngToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { quảnLýHoáĐơnToolStripMenuItem });
             bánHàngToolStripMenuItem.Name = "bánHàngToolStripMenuItem";
-            bánHàngToolStripMenuItem.Size = new Size(92, 24);
+            bánHàngToolStripMenuItem.Size = new Size(74, 20);
             bánHàngToolStripMenuItem.Text = "Bán Hàng ";
+            // 
+            // quảnLýHoáĐơnToolStripMenuItem
+            // 
+            quảnLýHoáĐơnToolStripMenuItem.Name = "quảnLýHoáĐơnToolStripMenuItem";
+            quảnLýHoáĐơnToolStripMenuItem.Size = new Size(180, 22);
+            quảnLýHoáĐơnToolStripMenuItem.Text = "Quản Lý Hoá Đơn";
+            quảnLýHoáĐơnToolStripMenuItem.Click += quảnLýHoáĐơnToolStripMenuItem_Click;
             // 
             // frmMain
             // 
-            AutoScaleDimensions = new SizeF(8F, 20F);
+            AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1589, 978);
+            ClientSize = new Size(1390, 734);
             Controls.Add(menuStrip1);
             IsMdiContainer = true;
             MainMenuStrip = menuStrip1;
+            Margin = new Padding(3, 2, 3, 2);
             Name = "frmMain";
             Text = "frmMain";
             menuStrip1.ResumeLayout(false);
@@ -78,5 +89,6 @@
         private MySql.Data.MySqlClient.MySqlDataAdapter mySqlDataAdapter1;
         private MenuStrip menuStrip1;
         private ToolStripMenuItem bánHàngToolStripMenuItem;
+        private ToolStripMenuItem quảnLýHoáĐơnToolStripMenuItem;
     }
 }

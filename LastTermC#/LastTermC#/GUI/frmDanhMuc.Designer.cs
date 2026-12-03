@@ -56,7 +56,7 @@
             label1.Anchor = AnchorStyles.Top;
             label1.AutoSize = true;
             label1.Font = new Font("Segoe UI", 14.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label1.Location = new Point(506, 20);
+            label1.Location = new Point(507, 20);
             label1.Name = "label1";
             label1.Size = new Size(312, 25);
             label1.TabIndex = 0;
@@ -96,36 +96,33 @@
             // 
             // txtMaDM
             // 
-            txtMaDM.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             txtMaDM.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
             txtMaDM.Location = new Point(138, 115);
             txtMaDM.Margin = new Padding(2);
             txtMaDM.Name = "txtMaDM";
             txtMaDM.ReadOnly = true;
-            txtMaDM.Size = new Size(159, 25);
+            txtMaDM.Size = new Size(161, 25);
             txtMaDM.TabIndex = 4;
             txtMaDM.TextChanged += txtMaDM_TextChanged;
             // 
             // txtTenDM
             // 
-            txtTenDM.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             txtTenDM.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
             txtTenDM.Location = new Point(138, 157);
             txtTenDM.Margin = new Padding(2);
             txtTenDM.Name = "txtTenDM";
-            txtTenDM.Size = new Size(159, 25);
+            txtTenDM.Size = new Size(161, 25);
             txtTenDM.TabIndex = 5;
             txtTenDM.TextChanged += txtTenDM_TextChanged;
             // 
             // txtMoTa
             // 
-            txtMoTa.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             txtMoTa.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
             txtMoTa.Location = new Point(138, 205);
             txtMoTa.Margin = new Padding(2);
             txtMoTa.Multiline = true;
             txtMoTa.Name = "txtMoTa";
-            txtMoTa.Size = new Size(159, 26);
+            txtMoTa.Size = new Size(161, 26);
             txtMoTa.TabIndex = 6;
             txtMoTa.TextChanged += txtMoTa_TextChanged;
             // 
@@ -184,10 +181,9 @@
             // 
             // txtTimKiem
             // 
-            txtTimKiem.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             txtTimKiem.Location = new Point(447, 57);
             txtTimKiem.Name = "txtTimKiem";
-            txtTimKiem.Size = new Size(191, 25);
+            txtTimKiem.Size = new Size(193, 25);
             txtTimKiem.TabIndex = 12;
             txtTimKiem.TextChanged += txtTimKiem_TextChanged;
             // 
@@ -199,12 +195,12 @@
             dgvDanhMuc.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvDanhMuc.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvDanhMuc.DataSource = bindingSource1;
-            dgvDanhMuc.Location = new Point(372, 97);
+            dgvDanhMuc.Location = new Point(372, 115);
             dgvDanhMuc.MultiSelect = false;
             dgvDanhMuc.Name = "dgvDanhMuc";
             dgvDanhMuc.ReadOnly = true;
             dgvDanhMuc.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvDanhMuc.Size = new Size(973, 492);
+            dgvDanhMuc.Size = new Size(975, 563);
             dgvDanhMuc.TabIndex = 13;
             dgvDanhMuc.CellClick += dgvDanhMuc_CellClick;
             // 
@@ -215,7 +211,7 @@
             // lblSoDanhMuc
             // 
             lblSoDanhMuc.AutoSize = true;
-            lblSoDanhMuc.Location = new Point(657, 65);
+            lblSoDanhMuc.Location = new Point(372, 95);
             lblSoDanhMuc.Name = "lblSoDanhMuc";
             lblSoDanhMuc.Size = new Size(76, 17);
             lblSoDanhMuc.TabIndex = 14;
@@ -226,7 +222,7 @@
             // 
             AutoScaleDimensions = new SizeF(7F, 17F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1357, 601);
+            ClientSize = new Size(1359, 690);
             Controls.Add(lblSoDanhMuc);
             Controls.Add(dgvDanhMuc);
             Controls.Add(txtTimKiem);

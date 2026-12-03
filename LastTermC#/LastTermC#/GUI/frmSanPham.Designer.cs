@@ -306,7 +306,7 @@
             // label12
             // 
             label12.AutoSize = true;
-            label12.Location = new Point(620, 70);
+            label12.Location = new Point(704, 75);
             label12.Name = "label12";
             label12.Size = new Size(92, 17);
             label12.TabIndex = 26;
@@ -325,7 +325,7 @@
             // 
             txtTimKiem.Location = new Point(434, 62);
             txtTimKiem.Name = "txtTimKiem";
-            txtTimKiem.Size = new Size(100, 25);
+            txtTimKiem.Size = new Size(200, 25);
             txtTimKiem.TabIndex = 28;
             txtTimKiem.TextChanged += txtTimKiem_TextChanged;
             // 
@@ -333,9 +333,9 @@
             // 
             cboLocDanhMuc.DropDownStyle = ComboBoxStyle.DropDownList;
             cboLocDanhMuc.FormattingEnabled = true;
-            cboLocDanhMuc.Location = new Point(718, 62);
+            cboLocDanhMuc.Location = new Point(802, 67);
             cboLocDanhMuc.Name = "cboLocDanhMuc";
-            cboLocDanhMuc.Size = new Size(121, 25);
+            cboLocDanhMuc.Size = new Size(200, 25);
             cboLocDanhMuc.TabIndex = 29;
             cboLocDanhMuc.SelectedIndexChanged += cboLocDanhMuc_SelectedIndexChanged;
             // 

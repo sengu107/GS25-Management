@@ -26,7 +26,8 @@ namespace LastTermC_.GUI
             {
                 new ToolStripMenuItem("Quản Lý Danh Mục", null, (s, e) => MoFormKhoHang<frmDanhMuc>()),
                 new ToolStripMenuItem("Quản Lý Sản Phẩm", null, (s, e) => MoFormKhoHang<frmSanPham>()),
-                new ToolStripMenuItem("Quản Lý Nhà Cung Cấp", null, (s, e) => MoFormKhoHang<frmNhaCungCap>())
+                new ToolStripMenuItem("Quản Lý Nhà Cung Cấp", null, (s, e) => MoFormKhoHang<frmNhaCungCap>()),
+                new ToolStripMenuItem("Quản Lý Nhập Hàng", null, (s, e) => MoFormKhoHang<frmPhieuNhap>()),
             });
 
             // Chèn menu Kho Hàng vào thanh menu chính

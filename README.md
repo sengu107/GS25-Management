@@ -78,7 +78,26 @@ Báo cáo kết thúc môn **Lập trình .NET** — ứng dụng desktop C# Win
 
 ### Nguyễn Tự Tiến Đạt
 
-*(Chưa có file trên repo.)*
+| Lớp | File | Nội dung |
+|---|---|---|
+| DTO | `DTO/DanhMucDTO.cs` | Dữ liệu danh mục sản phẩm (mã danh mục, tên danh mục, mô tả) |
+| DTO | `DTO/SanPhamDTO.cs` | Dữ liệu sản phẩm (mã SP, mã vạch, tên SP, danh mục, đơn vị tính, giá nhập, giá bán, tồn kho, hạn sử dụng, trạng thái) |
+| DTO | `DTO/NhaCungCapDTO.cs` | Dữ liệu nhà cung cấp (mã NCC, tên NCC, số điện thoại, email, địa chỉ, người liên hệ, trạng thái) |
+| DTO | `DTO/PhieuNhapHangDTO.cs` | Dữ liệu phiếu nhập hàng (`PhieuNhapHangDTO`) và chi tiết phiếu nhập (`ChiTietPhieuNhapDTO`) |
+| DAL | `DAL/DanhMucDAL.cs` | Tra cứu, thêm, sửa, xóa danh mục sản phẩm; kiểm tra trùng tên và ràng buộc sản phẩm |
+| DAL | `DAL/SanPhamDAL.cs` | Tra cứu, tìm kiếm / lọc theo danh mục, sinh mã tự động, kiểm tra trùng mã vạch, thêm / sửa / xóa sản phẩm |
+| DAL | `DAL/NhaCungCapDAL.cs` | Tra cứu, tìm kiếm, sinh mã tự động, thêm / sửa / xóa nhà cung cấp |
+| DAL | `DAL/PhieuNhapHangDAL.cs` | Tra cứu phiếu nhập và chi tiết phiếu nhập; lưu phiếu nhập dùng `MySqlTransaction` tự động cộng dồn `SoLuongTon` và cập nhật `GiaNhap` |
+| BUS | `BUS/DanhMucBUS.cs` | Kiểm tra dữ liệu danh mục sản phẩm trước khi lưu |
+| BUS | `BUS/SanPhamBUS.cs` | Kiểm tra dữ liệu sản phẩm (giá bán $\ge$ giá nhập, tồn kho không âm, trùng mã vạch) |
+| BUS | `BUS/NhaCungCapBUS.cs` | Kiểm tra dữ liệu nhà cung cấp (tên, định dạng số điện thoại, email) |
+| BUS | `BUS/PhieuNhapHangBUS.cs` | Kiểm tra hợp lệ phiếu nhập (nhà cung cấp, nhân viên, danh sách mặt hàng, số lượng & đơn giá $> 0$) và tính tổng tiền |
+| GUI | `GUI/frmDanhMuc.cs`, `frmDanhMuc.Designer.cs`, `frmDanhMuc.resx` | Quản lý danh mục sản phẩm: thêm / sửa / xóa, tìm kiếm (`DataGridView`, `BindingSource`, `ErrorProvider`) |
+| GUI | `GUI/frmSanPham.cs`, `frmSanPham.Designer.cs`, `frmSanPham.resx` | Quản lý sản phẩm: thêm / sửa / xóa, tìm kiếm, lọc theo danh mục, tô màu cảnh báo hàng tồn thấp và sắp hết hạn |
+| GUI | `GUI/frmNhaCungCap.cs`, `frmNhaCungCap.Designer.cs`, `frmNhaCungCap.resx` | Quản lý nhà cung cấp: thêm / sửa / xóa, tìm kiếm, quản lý trạng thái hợp tác |
+| GUI | `GUI/frmPhieuNhap.cs`, `frmPhieuNhap.Designer.cs`, `frmPhieuNhap.resx` | Lập phiếu nhập hàng (giỏ hàng tạm, tự động tính tổng tiền, lưu cập nhật tồn kho) và tra cứu lịch sử phiếu nhập |
+| GUI | `GUI/frmMain.KhoHang.cs` | Gắn menu Kho Hàng (Quản lý Danh mục, Sản phẩm, Nhà cung cấp, Nhập hàng) vào `frmMain` |
+| CSDL | `Database/ScriptDB_KhoHang.sql` (ở thư mục gốc) | Tạo bảng và dữ liệu mẫu cho `DanhMucSanPham`, `SanPham`, `NhaCungCap`, `PhieuNhapHang`, `ChiTietPhieuNhap` (cùng các bảng POS liên quan) |
 
 ### Hoàng Kim Sang
 
