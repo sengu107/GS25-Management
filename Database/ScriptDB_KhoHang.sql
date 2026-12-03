@@ -45,6 +45,8 @@
     DROP TABLE IF EXISTS MaGiamGia;
 
     DROP TABLE IF EXISTS SanPham;
+    DROP TABLE IF EXISTS ChiTietPhieuNhap;
+    DROP TABLE IF EXISTS PhieuNhapHang;
     DROP TABLE IF EXISTS DanhMucSanPham;
     DROP TABLE IF EXISTS NhaCungCap;
 
@@ -129,6 +131,62 @@
     COLLATE=utf8mb4_unicode_ci;
 
 
+/* ============================================================
+4B. BẢNG PHIẾU NHẬP HÀNG & CHI TIẾT PHIẾU NHẬP 
+    ============================================================ */
+
+    CREATE TABLE PhieuNhapHang (
+        MaPN VARCHAR(15) NOT NULL,
+        NgayNhap DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        MaNCC VARCHAR(10) NOT NULL,
+        MaNhanVien VARCHAR(10) NOT NULL,
+        TongTien DECIMAL(15,0) NOT NULL DEFAULT 0,
+        GhiChu VARCHAR(255) NULL,
+
+        PRIMARY KEY (MaPN),
+        KEY idx_pn_mancc (MaNCC),
+        KEY idx_pn_manv (MaNhanVien),
+        KEY idx_pn_ngaynhap (NgayNhap),
+
+        CONSTRAINT FK_PhieuNhap_NhaCungCap
+            FOREIGN KEY (MaNCC)
+            REFERENCES NhaCungCap(MaNCC),
+
+        CHECK (TongTien >= 0)
+
+    ) ENGINE=InnoDB
+    DEFAULT CHARSET=utf8mb4
+    COLLATE=utf8mb4_unicode_ci;
+
+
+    CREATE TABLE ChiTietPhieuNhap (
+        MaPN VARCHAR(15) NOT NULL,
+        MaSP VARCHAR(10) NOT NULL,
+        SoLuong INT NOT NULL,
+        DonGiaNhap DECIMAL(12,0) NOT NULL,
+        ThanhTien DECIMAL(15,0) NOT NULL,
+
+        PRIMARY KEY (MaPN, MaSP),
+        KEY idx_ctpn_masp (MaSP),
+
+        CONSTRAINT FK_CTPN_PhieuNhap
+            FOREIGN KEY (MaPN)
+            REFERENCES PhieuNhapHang(MaPN)
+            ON DELETE CASCADE,
+
+        CONSTRAINT FK_CTPN_SanPham
+            FOREIGN KEY (MaSP)
+            REFERENCES SanPham(MaSP),
+
+        CHECK (SoLuong > 0),
+        CHECK (DonGiaNhap >= 0),
+        CHECK (ThanhTien >= 0)
+
+    ) ENGINE=InnoDB
+    DEFAULT CHARSET=utf8mb4
+    COLLATE=utf8mb4_unicode_ci;
+    
+    
     /* ============================================================
     5. BẢNG MÃ GIẢM GIÁ
     ============================================================ */
@@ -477,7 +535,22 @@
     1);
 
 
+/* ============================================================
+11B. DỮ LIỆU MẪU PHIẾU NHẬP HÀNG & CHI TIẾT PHIẾU NHẬP
+    ============================================================ */
+
+    INSERT INTO PhieuNhapHang (MaPN, NgayNhap, MaNCC, MaNhanVien, TongTien, GhiChu) VALUES
+    ('PN001', '2026-11-28 08:30:00', 'NCC001', 'NV001', 1500000, 'Nhập bổ sung nước giải khát tuần 4'),
+    ('PN002', '2026-12-01 09:15:00', 'NCC002', 'NV001', 1000000, 'Nhập sữa tươi và sữa chua uống đầu tháng');
+
+    INSERT INTO ChiTietPhieuNhap (MaPN, MaSP, SoLuong, DonGiaNhap, ThanhTien) VALUES
+    ('PN001', 'SP001', 100, 7500, 750000),
+    ('PN001', 'SP006', 100, 7500, 750000),
+    ('PN002', 'SP004', 100, 6500, 650000),
+    ('PN002', 'SP023', 50, 7000, 350000);
     /* ============================================================
+    
+    
     12. DỮ LIỆU MẪU MÃ GIẢM GIÁ
     ============================================================ */
 
