@@ -49,11 +49,19 @@ namespace GS25Management.BUS
                 }
             }
 
-            pn.MaPN = _dal.SinhMaTuDong();
-            pn.NgayNhap = DateTime.Now;
-            pn.TongTien = pn.DanhSachChiTiet.Sum(x => x.ThanhTien);
+            try
+            {
+                pn.MaPN = _dal.SinhMaTuDong();
+                pn.NgayNhap = DateTime.Now;
+                pn.TongTien = pn.DanhSachChiTiet.Sum(x => x.ThanhTien);
 
-            return _dal.LuuPhieuNhap(pn, out loi);
+                return _dal.LuuPhieuNhap(pn, out loi);
+            }
+            catch (Exception ex)    // loi mo ket noi xay ra truoc khi vao transaction
+            {
+                loi = "Lỗi CSDL: " + ex.Message;
+                return false;
+            }
         }
     }
 }

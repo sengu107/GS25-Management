@@ -62,6 +62,12 @@ namespace LastTermC_.GUI
             btnXoamotso.Click += (_, _) => XoaSoLuong(false);
             btnXoaTat.Click += (_, _) => XoaSoLuong(true);
             btnXoahoadon.Click += btnXoahoadon_Click;
+
+            // Phan quyen: thu ngan chi ban hang, khong xoa/huy hoa don va khong xem thong ke doanh thu
+            bool laAdmin = TaiKhoanBUS.TaiKhoanHienTai?.LaAdmin == true;
+            btnXoahoadon.Enabled = laAdmin;
+            btnXoaHoaDonHoanSP.Enabled = laAdmin;
+            if (!laAdmin) tabControl1.TabPages.Remove(tpThongkebaocao);
         }
         private string _soDienThoaiKhachHang = "";
         private void btnXoahoadon_Click(object sender, EventArgs e)

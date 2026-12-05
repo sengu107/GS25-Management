@@ -24,13 +24,29 @@ namespace LastTermC_.GUI
 
         private void frmPhieuNhap_Load(object sender, EventArgs e)
         {
-            NapComboBox();
             CauHinhLuoiGioNhap();
-            LamMoiFormNhap();
-            TaiLichSuPhieuNhap();
             dgvChiTietNhap.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvPhieuNhap.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvLichSuChiTiet.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            AnToan(() =>
+            {
+                NapComboBox();
+                LamMoiFormNhap();
+                TaiLichSuPhieuNhap();
+            });
+        }
+
+        // Chay thao tac doc CSDL, loi ket noi thi bao bang tieng Viet thay vi crash form
+        private static void AnToan(Action thaoTac)
+        {
+            try
+            {
+                thaoTac();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Không kết nối được CSDL!\n" + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
         private void NapComboBox()
@@ -181,13 +197,15 @@ namespace LastTermC_.GUI
 
         private void btnLamMoi_Click(object sender, EventArgs e)
         {
-            LamMoiFormNhap();
+            AnToan(LamMoiFormNhap);
         }
 
         private void LamMoiFormNhap()
         {
             txtMaPN.Text = _pnBus.SinhMaMoi();
-            if (string.IsNullOrWhiteSpace(txtMaNV.Text)) txtMaNV.Text = "NV001";
+            // Nguoi lap phieu = nhan vien dang dang nhap, khong cho go tay
+            txtMaNV.Text = TaiKhoanBUS.TaiKhoanHienTai?.MaNV ?? "";
+            txtMaNV.ReadOnly = true;
             txtGhiChu.Clear();
             nudSoLuong.Value = 1;
             _gioNhap.Clear();
@@ -242,7 +260,7 @@ namespace LastTermC_.GUI
 
         private void txtTimKiem_TextChanged(object sender, EventArgs e)
         {
-            TaiLichSuPhieuNhap();
+            AnToan(TaiLichSuPhieuNhap);
         }
 
         private void dgvPhieuNhap_CellClick(object sender, DataGridViewCellEventArgs e)
@@ -250,7 +268,7 @@ namespace LastTermC_.GUI
             if (e.RowIndex >= 0 && dgvPhieuNhap.Rows[e.RowIndex].Cells["MaPN"].Value != null)
             {
                 string maPN = dgvPhieuNhap.Rows[e.RowIndex].Cells["MaPN"].Value.ToString()!;
-                TaiChiTietLichSu(maPN);
+                AnToan(() => TaiChiTietLichSu(maPN));
             }
         }
     }

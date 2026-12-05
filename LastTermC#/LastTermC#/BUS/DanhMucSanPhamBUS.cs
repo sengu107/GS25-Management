@@ -23,7 +23,15 @@ namespace GS25Management.BUS
                 loi = "Tên danh mục không được để trống.";
                 return false;
             }
-            dm.MaDM = DanhMucSanPhamDAL.TaoMaMoi();
+            try
+            {
+                dm.MaDM = DanhMucSanPhamDAL.TaoMaMoi();
+            }
+            catch (Exception ex)
+            {
+                loi = "Lỗi CSDL: " + ex.Message;
+                return false;
+            }
             return DanhMucSanPhamDAL.ThemDanhMuc(dm, out loi);
         }
 

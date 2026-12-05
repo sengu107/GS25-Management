@@ -413,7 +413,7 @@ namespace GS25Management.DAL
                                 UPDATE MaGiamGia gg
                                 INNER JOIN ChiTietGiamGiaHoaDon ct
                                     ON gg.MaGiamGia = ct.MaGiamGia
-                                SET gg.SoLuong = gg.SoLuong + 1
+                                SET gg.SoLuongDaSuDung = GREATEST(gg.SoLuongDaSuDung - 1, 0)
                                 WHERE ct.MaHoaDon = @maHD";
 
                             using (MySqlCommand cmd =

@@ -51,7 +51,7 @@ Báo cáo kết thúc môn **Lập trình .NET** — ứng dụng desktop C# Win
 - **M7 – Bán hàng (POS):** bảng `HoaDonBanHang`, `ChiTietHoaDon`; giỏ hàng, tính tổng tiền, áp dụng mã giảm giá, trừ tồn kho trong transaction (rollback nếu thiếu hàng).
 - **M8 – Quản lý hóa đơn:** tra cứu / lọc theo ngày, nhân viên; xem chi tiết; hủy hóa đơn.
 - **M9 – Thống kê & báo cáo:** doanh thu, sản phẩm bán chạy, biểu đồ (Chart), xuất Excel / CSV.
-- **Đầu ra:** `frmPOS` (`frmBanHang`), `frmHoaDon`, `frmThongKe`.
+- **Đầu ra:** `frmPOS` (file `frmPOS-HoaDon-BaoCao`, gộp 3 tab: Bán hàng, Hóa đơn, Thống kê báo cáo).
 
 ## 4. Các file từng người đã làm
 
@@ -71,7 +71,8 @@ Báo cáo kết thúc môn **Lập trình .NET** — ứng dụng desktop C# Win
 | GUI | `GUI/frmTaiKhoan.cs`, `frmTaiKhoan.Designer.cs`, `frmTaiKhoan.resx` | Quản lý tài khoản: thêm / sửa / xóa, tìm kiếm, gán vai trò và nhân viên, khóa / mở khóa, đặt lại mật khẩu (`DataGridView`, `BindingSource`, `ErrorProvider`) |
 | GUI | `GUI/frmDoiMatKhau.cs`, `frmDoiMatKhau.Designer.cs`, `frmDoiMatKhau.resx` | Đổi mật khẩu của tài khoản đang đăng nhập |
 | GUI | `GUI/frmNhanVien.cs`, `frmNhanVien.Designer.cs`, `frmNhanVien.resx` | Quản lý nhân viên: thêm / sửa / xóa, tìm kiếm, phân ca và lọc theo ca (`RadioButton`, `DateTimePicker`, `ComboBox`, `DataGridView`, `BindingSource`, `ErrorProvider`) |
-| GUI | `GUI/frmMain.HeThong.cs` | Gắn menu Hệ Thống (Quản lý tài khoản, Đổi mật khẩu, Đăng xuất, Thoát), Nhân Sự, thanh trạng thái và phân quyền vào `frmMain` |
+| GUI | `GUI/frmMain.HeThong.cs` | Gắn logo GS25, menu Hệ Thống (Quản lý tài khoản, Đổi mật khẩu, Đăng xuất, Thoát), Nhân Sự, thanh trạng thái và phân quyền vào `frmMain` |
+| Tài nguyên | `Resources/GS25_Logo.png` | Logo GS25 hiển thị ở góc trái thanh menu (nhúng vào file exe) |
 | CSDL | `Database/ScriptDB_HeThong_NhanSu.sql` (ở thư mục gốc) | Bảng `NhanVien`, `TaiKhoan` và dữ liệu mẫu |
 | Chung | `Program.cs` | Gọi `frmLogin.ChayUngDung()` để khởi động ứng dụng |
 | Chung | `README.md` (ở thư mục gốc) | Tài liệu dự án |
@@ -80,15 +81,15 @@ Báo cáo kết thúc môn **Lập trình .NET** — ứng dụng desktop C# Win
 
 | Lớp | File | Nội dung |
 |---|---|---|
-| DTO | `DTO/DanhMucDTO.cs` | Dữ liệu danh mục sản phẩm (mã danh mục, tên danh mục, mô tả) |
+| DTO | `DTO/DanhMucSanPhamDTO.cs` | Dữ liệu danh mục sản phẩm (mã danh mục, tên danh mục, mô tả) |
 | DTO | `DTO/SanPhamDTO.cs` | Dữ liệu sản phẩm (mã SP, mã vạch, tên SP, danh mục, đơn vị tính, giá nhập, giá bán, tồn kho, hạn sử dụng, trạng thái) |
 | DTO | `DTO/NhaCungCapDTO.cs` | Dữ liệu nhà cung cấp (mã NCC, tên NCC, số điện thoại, email, địa chỉ, người liên hệ, trạng thái) |
 | DTO | `DTO/PhieuNhapHangDTO.cs` | Dữ liệu phiếu nhập hàng (`PhieuNhapHangDTO`) và chi tiết phiếu nhập (`ChiTietPhieuNhapDTO`) |
-| DAL | `DAL/DanhMucDAL.cs` | Tra cứu, thêm, sửa, xóa danh mục sản phẩm; kiểm tra trùng tên và ràng buộc sản phẩm |
+| DAL | `DAL/DanhMucSanPhamDAL.cs` | Tra cứu, thêm, sửa, xóa danh mục sản phẩm; kiểm tra trùng tên và ràng buộc sản phẩm |
 | DAL | `DAL/SanPhamDAL.cs` | Tra cứu, tìm kiếm / lọc theo danh mục, sinh mã tự động, kiểm tra trùng mã vạch, thêm / sửa / xóa sản phẩm |
 | DAL | `DAL/NhaCungCapDAL.cs` | Tra cứu, tìm kiếm, sinh mã tự động, thêm / sửa / xóa nhà cung cấp |
 | DAL | `DAL/PhieuNhapHangDAL.cs` | Tra cứu phiếu nhập và chi tiết phiếu nhập; lưu phiếu nhập dùng `MySqlTransaction` tự động cộng dồn `SoLuongTon` và cập nhật `GiaNhap` |
-| BUS | `BUS/DanhMucBUS.cs` | Kiểm tra dữ liệu danh mục sản phẩm trước khi lưu |
+| BUS | `BUS/DanhMucSanPhamBUS.cs` | Kiểm tra dữ liệu danh mục sản phẩm trước khi lưu |
 | BUS | `BUS/SanPhamBUS.cs` | Kiểm tra dữ liệu sản phẩm (giá bán $\ge$ giá nhập, tồn kho không âm, trùng mã vạch) |
 | BUS | `BUS/NhaCungCapBUS.cs` | Kiểm tra dữ liệu nhà cung cấp (tên, định dạng số điện thoại, email) |
 | BUS | `BUS/PhieuNhapHangBUS.cs` | Kiểm tra hợp lệ phiếu nhập (nhà cung cấp, nhân viên, danh sách mặt hàng, số lượng & đơn giá $> 0$) và tính tổng tiền |
@@ -106,11 +107,12 @@ Báo cáo kết thúc môn **Lập trình .NET** — ứng dụng desktop C# Win
 | DTO | `DTO/HoaDonBanHangDTO.cs` | Dữ liệu hóa đơn bán hàng |
 | DTO | `DTO/ChiTietHoaDonDTO.cs` | Dữ liệu chi tiết hóa đơn (thành tiền tính theo số lượng, đơn giá, giảm giá) |
 | DTO | `DTO/MaGiamGiaDTO.cs`, `DTO/GiamGiaDTO.cs` | Dữ liệu mã giảm giá |
-| DAL | `DAL/HoaDonBanHangDAL.cs` | Lập hóa đơn trong transaction (kiểm tra và trừ tồn kho), tra cứu, xóa hóa đơn |
+| DAL | `DAL/HoaDonBanHangDAL.cs` | Lập hóa đơn trong transaction (kiểm tra và trừ tồn kho, trừ lượt mã giảm giá), tra cứu hóa đơn và chi tiết, xóa / hủy hóa đơn (có thể hoàn tồn kho) |
+| DAL | `DAL/BaoCaoDAL.cs` | Thống kê doanh thu theo ngày, top sản phẩm bán chạy |
 | DAL | `DAL/MaGiamGiaDAL.cs` | Thêm / sửa / xóa / tra cứu mã giảm giá |
 | BUS | `BUS/HoaDonBanHangBUS.cs` | Kiểm tra mã giảm giá, tính tổng tiền, tiền giảm, thành tiền |
-| GUI | `GUI/frmPOS.cs`, `frmPOS.Designer.cs`, `frmPOS.resx` | Giao diện bán hàng tại quầy |
-| GUI | `GUI/frmMain.cs`, `frmMain.Designer.cs`, `frmMain.resx` | Màn hình chính (MDI) và menu Bán Hàng |
+| GUI | `GUI/frmPOS-HoaDon-BaoCao.cs`, `frmPOS-HoaDon-BaoCao.Designer.cs`, `frmPOS-HoaDon-BaoCao.resx` | Form `frmPOS` gồm 3 tab: Bán hàng (giỏ hàng, mã giảm giá, thanh toán), Hóa đơn (tra cứu, xem chi tiết, in, xóa / hủy), Thống kê báo cáo (doanh thu, top sản phẩm, xuất CSV / Excel) |
+| GUI | `GUI/frmMain.cs`, `frmMain.Designer.cs` | Màn hình chính (MDI) và menu Bán Hàng |
 | Chung | `LastTermC#.slnx`, `LastTermC#.csproj`, `App.config`, `.gitignore` | Khởi tạo solution, project và chuỗi kết nối |
 
 ## 5. Cấu trúc thư mục dự án
@@ -118,7 +120,8 @@ Báo cáo kết thúc môn **Lập trình .NET** — ứng dụng desktop C# Win
 ```
 GS25-Management/
 ├── Database/
-│   └── ScriptDB_HeThong_NhanSu.sql
+│   ├── ScriptDB_HeThong_NhanSu.sql
+│   └── ScriptDB_KhoHang.sql
 ├── LastTermC#/
 │   ├── LastTermC#.slnx
 │   └── LastTermC#/
@@ -130,6 +133,7 @@ GS25-Management/
 │       ├── BUS/
 │       └── GUI/
 ├── .gitignore
+├── CLAUDE.md
 └── README.md
 ```
 
@@ -146,12 +150,12 @@ Mỗi thành viên viết code trong file riêng của mình. Phần Hệ thốn
 ## 6. Hướng dẫn cài đặt & chạy
 
 1. **Cài đặt:** Visual Studio (có workload .NET Desktop, .NET 10 SDK) và MySQL Server 8.0 (kèm MySQL Workbench).
-2. **Tạo CSDL:** mở MySQL Workbench, chạy lần lượt các file trong thư mục `Database/`. Tất cả dùng chung CSDL `GS25`.
-3. **Chuỗi kết nối:** mở `LastTermC#/LastTermC#/App.config`, sửa `Pwd` thành mật khẩu MySQL trên máy:
+2. **Tạo CSDL:** mở MySQL Workbench, đăng nhập bằng tài khoản `root` của máy mình, chạy lần lượt các file trong thư mục `Database/`. Tất cả dùng chung CSDL `GS25`.
+3. **Chuỗi kết nối:** không cần sửa gì. Script `ScriptDB_HeThong_NhanSu.sql` tạo sẵn user MySQL `gs25app` (mật khẩu `gs25app@123`, chỉ có quyền trên CSDL `GS25`), và `App.config` dùng đúng user này:
    ```xml
-   <add name="GS25DB" connectionString="Server=localhost;Database=GS25;Uid=root;Pwd=your_password" providerName="MySql.Data.MySqlClient" />
+   <add name="GS25DB" connectionString="Server=localhost;Database=GS25;Uid=gs25app;Pwd=gs25app@123" providerName="MySql.Data.MySqlClient" />
    ```
-   Không đưa mật khẩu thật lên GitHub.
+   Không ghi mật khẩu `root` của mình vào `App.config`.
 4. **Chạy:** mở `LastTermC#/LastTermC#.slnx` bằng Visual Studio, nhấn **F5** (NuGet `MySql.Data` được tải tự động).
    Hoặc dùng dòng lệnh trong thư mục `LastTermC#/`:
    ```
@@ -163,7 +167,7 @@ Mỗi thành viên viết code trong file riêng của mình. Phần Hệ thốn
 | Tên đăng nhập | Mật khẩu | Vai trò | Ghi chú |
 |---|---|---|---|
 | `admin` | `admin123` | Admin | Dùng được tất cả chức năng |
-| `thungan1` | `123456` | Thu ngân | Không thấy menu Tài khoản, Nhân sự |
+| `thungan1` | `123456` | Thu ngân | Chỉ bán hàng: không thấy menu Tài khoản, Nhân sự, Kho Hàng; trong POS không xóa / hủy được hóa đơn và không có tab Thống kê |
 | `thungan2` | `123456` | Thu ngân | Tài khoản đã khóa, không đăng nhập được |
 
 ## 8. Hình ảnh các chức năng chính

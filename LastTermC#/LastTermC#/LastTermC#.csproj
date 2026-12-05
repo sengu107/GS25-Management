@@ -16,6 +16,7 @@
     <EmbeddedResource Update="GUI\frmMain.KhoHang.resx">
       <ManifestResourceName>LastTermC_.GUI.frmMain.KhoHang</ManifestResourceName>
     </EmbeddedResource>
+    <EmbeddedResource Include="Resources\GS25_Logo.png" LogicalName="GS25_Logo.png" />
   </ItemGroup>
 
   <ItemGroup>

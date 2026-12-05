@@ -1,44 +1,44 @@
-/* =========================================================
-   GS25 - Phần Hệ thống & Nhân sự (Lê Minh Dũng)
-   Bảng: NhanVien, TaiKhoan
-   Chạy trên cùng CSDL GS25 với các phần khác (App.config: Database=GS25)
-   Chỉ xóa / tạo lại 2 bảng của phần này, không đụng bảng của thành viên khác.
-   ========================================================= */
+-- GS25 - Phần Hệ thống & Nhân sự
 CREATE DATABASE IF NOT EXISTS GS25 CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE GS25;
+
+-- Tài khoản MySQL riêng cho app (App.config dùng user này), chỉ có quyền trên CSDL GS25.
+-- Nhờ vậy cả nhóm dùng chung App.config, không ai phải sửa Pwd hay đổi mật khẩu root.
+CREATE USER IF NOT EXISTS 'gs25app'@'localhost' IDENTIFIED BY 'gs25app@123';
+GRANT ALL PRIVILEGES ON GS25.* TO 'gs25app'@'localhost';
 
 SET FOREIGN_KEY_CHECKS = 0;
 DROP TABLE IF EXISTS TaiKhoan;
 DROP TABLE IF EXISTS NhanVien;
 SET FOREIGN_KEY_CHECKS = 1;
 
-/* ===== M3: NHÂN VIÊN ===== */
+-- M3: NHÂN VIÊN
 CREATE TABLE NhanVien (
-    MaNV            VARCHAR(10)     PRIMARY KEY,
-    HoTen           VARCHAR(100)    NOT NULL,
-    GioiTinh        VARCHAR(5)      NULL,
-    NgaySinh        DATE            NULL,
-    SoDienThoai     VARCHAR(15)     NULL,
-    DiaChi          VARCHAR(200)    NULL,
-    ChucVu          VARCHAR(50)     NULL,
-    CaLamViec       VARCHAR(20)     NULL,
-    NgayVaoLam      DATE            NOT NULL DEFAULT (CURRENT_DATE),
-    TrangThai       TINYINT(1)      NOT NULL DEFAULT 1
+    MaNV VARCHAR(10) PRIMARY KEY,
+    HoTen VARCHAR(100) NOT NULL,
+    GioiTinh  VARCHAR(5) NULL,
+    NgaySinh DATE NULL,
+    SoDienThoai VARCHAR(15) NULL,
+    DiaChi VARCHAR(200) NULL,
+    ChucVu VARCHAR(50) NULL,
+    CaLamViec VARCHAR(20) NULL,
+    NgayVaoLam DATE NOT NULL DEFAULT (CURRENT_DATE),
+    TrangThai TINYINT(1) NOT NULL DEFAULT 1
 );
 
-/* ===== M1-2: TÀI KHOẢN ===== */
+-- M1-2: TÀI KHOẢN 
 CREATE TABLE TaiKhoan (
-    MaTK            VARCHAR(10)     PRIMARY KEY,
-    TenDangNhap     VARCHAR(50)     NOT NULL UNIQUE,
-    MatKhauHash     VARCHAR(256)    NOT NULL,       -- SHA-256 (hex)
-    VaiTro          VARCHAR(20)     NOT NULL,       -- 'Admin' / 'ThuNgan'
-    MaNV            VARCHAR(10)     NULL,
-    TrangThai       TINYINT(1)      NOT NULL DEFAULT 1,
-    NgayTao         DATETIME        NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    MaTK VARCHAR(10) PRIMARY KEY,
+    TenDangNhap VARCHAR(50) NOT NULL UNIQUE,
+    MatKhauHash VARCHAR(256) NOT NULL,       -- SHA-256 (hex)
+    VaiTro VARCHAR(20) NOT NULL,       -- 'Admin' / 'ThuNgan'
+    MaNV VARCHAR(10) NULL,
+    TrangThai TINYINT(1) NOT NULL DEFAULT 1,
+    NgayTao DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     CONSTRAINT FK_TaiKhoan_NhanVien FOREIGN KEY (MaNV) REFERENCES NhanVien(MaNV)
 );
 
-/* ===== DỮ LIỆU MẪU ===== */
+-- DỮ LIỆU MẪU 
 INSERT INTO NhanVien (MaNV, HoTen, GioiTinh, NgaySinh, SoDienThoai, DiaChi, ChucVu, CaLamViec) VALUES
 ('NV001', 'Lê Minh Dũng', 'Nam', '2004-05-12', '0912345678', 'Hai Bà Trưng, Hà Nội', 'Quản lý', 'Hành chính'),
 ('NV002', 'Trần Thị Bích', 'Nữ', '2003-09-20', '0987654321', 'Đống Đa, Hà Nội', 'Thu ngân', 'Ca sáng'),

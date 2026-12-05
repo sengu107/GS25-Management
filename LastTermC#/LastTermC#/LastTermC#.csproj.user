@@ -25,6 +25,9 @@
     <Compile Update="GUI\frmNhanVien.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Update="GUI\frmPhieuNhap.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Update="GUI\frmPOS-HoaDon-BaoCao.cs">
       <SubType>Form</SubType>
     </Compile>

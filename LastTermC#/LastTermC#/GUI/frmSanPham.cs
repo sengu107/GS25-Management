@@ -19,9 +19,25 @@ namespace LastTermC_.GUI
         private void frmSanPham_Load(object sender, EventArgs e)
         {
             CauHinhBang();
-            NapComboBoxDanhMuc();
-            TaiDuLieu();
-            LamMoi();
+            AnToan(() =>
+            {
+                NapComboBoxDanhMuc();
+                TaiDuLieu();
+                LamMoi();
+            });
+        }
+
+        // Chay thao tac doc CSDL, loi ket noi thi bao bang tieng Viet thay vi crash form
+        private static void AnToan(Action thaoTac)
+        {
+            try
+            {
+                thaoTac();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Không kết nối được CSDL!\n" + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
         private void CauHinhBang()
@@ -203,8 +219,11 @@ namespace LastTermC_.GUI
         {
             txtTimKiem.Clear();
             if (cboLocDanhMuc.Items.Count > 0) cboLocDanhMuc.SelectedIndex = 0;
-            TaiDuLieu();
-            LamMoi();
+            AnToan(() =>
+            {
+                TaiDuLieu();
+                LamMoi();
+            });
         }
 
         private void dgvSanPham_CellClick(object sender, DataGridViewCellEventArgs e)
@@ -238,12 +257,12 @@ namespace LastTermC_.GUI
 
         private void txtTimKiem_TextChanged(object sender, EventArgs e)
         {
-            TaiDuLieu();
+            AnToan(TaiDuLieu);
         }
 
         private void cboLocDanhMuc_SelectedIndexChanged(object sender, EventArgs e)
         {
-            if (!_dangNapCombo) TaiDuLieu();
+            if (!_dangNapCombo) AnToan(TaiDuLieu);
         }
 
     }

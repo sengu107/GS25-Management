@@ -17,8 +17,24 @@ namespace LastTermC_.GUI
         private void frmNhaCungCap_Load(object sender, EventArgs e)
         {
             CauHinhBang();
-            TaiDuLieu();
-            LamMoi();
+            AnToan(() =>
+            {
+                TaiDuLieu();
+                LamMoi();
+            });
+        }
+
+        // Chay thao tac doc CSDL, loi ket noi thi bao bang tieng Viet thay vi crash form
+        private static void AnToan(Action thaoTac)
+        {
+            try
+            {
+                thaoTac();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Không kết nối được CSDL!\n" + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
         private void CauHinhBang()
@@ -148,8 +164,11 @@ namespace LastTermC_.GUI
         private void btnLamMoi_Click(object sender, EventArgs e)
         {
             txtTimKiem.Clear();
-            TaiDuLieu();
-            LamMoi();
+            AnToan(() =>
+            {
+                TaiDuLieu();
+                LamMoi();
+            });
         }
 
         private void dgvNhaCungCap_CellClick(object sender, DataGridViewCellEventArgs e)
@@ -171,7 +190,7 @@ namespace LastTermC_.GUI
 
         private void txtTimKiem_TextChanged(object sender, EventArgs e)
         {
-            TaiDuLieu();
+            AnToan(TaiDuLieu);
         }
     }
 }

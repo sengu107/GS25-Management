@@ -48,6 +48,7 @@ namespace LastTermC_.GUI
             // dat 2 menu cua minh truoc menu "Ban Hang"
             menuStrip1.Items.Insert(0, mnuHeThong);
             menuStrip1.Items.Insert(1, mnuNhanSu);
+            ThemLogo();
 
             // Them menu POS vao menu Ban Hang
             bánHàngToolStripMenuItem.DropDownItems.Add(
@@ -58,6 +59,31 @@ namespace LastTermC_.GUI
             StatusStrip status = new StatusStrip();
             status.Items.Add(lblNguoiDung);
             Controls.Add(status);
+        }
+
+        // Logo GS25 (nhung trong exe) o goc trai thanh menu, thu nho theo chieu cao menu va DPI man hinh
+        private void ThemLogo()
+        {
+            using Stream? s = typeof(frmMain).Assembly.GetManifestResourceStream("GS25_Logo.png");
+            if (s == null) return;
+
+            using Image goc = Image.FromStream(s);
+            int cao = LogicalToDeviceUnits(24);
+            Bitmap logo = new Bitmap(goc.Width * cao / goc.Height, cao);
+            using (Graphics g = Graphics.FromImage(logo))
+            {
+                g.InterpolationMode = System.Drawing.Drawing2D.InterpolationMode.HighQualityBicubic;
+                g.DrawImage(goc, 0, 0, logo.Width, logo.Height);
+            }
+
+            menuStrip1.Items.Insert(0, new ToolStripLabel
+            {
+                Image = logo,
+                DisplayStyle = ToolStripItemDisplayStyle.Image,
+                ImageScaling = ToolStripItemImageScaling.None,
+                ToolTipText = "GS25",
+                Margin = new Padding(6, 2, 14, 2)
+            });
         }
 
         // Phan quyen: thu ngan khong duoc quan ly tai khoan va nhan su

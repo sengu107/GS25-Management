@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using MySql.Data.MySqlClient;
 using GS25Management.DAL;
 using GS25Management.DTO;
 
@@ -15,13 +16,20 @@ namespace GS25Management.BUS
 
         public (bool ok, string thongBao) Them(SanPhamDTO sp)
         {
-            string loi = KiemTraHopLe(sp, true);
-            if (!string.IsNullOrEmpty(loi)) return (false, loi);
+            try
+            {
+                string loi = KiemTraHopLe(sp, true);
+                if (!string.IsNullOrEmpty(loi)) return (false, loi);
 
-            sp.MaSP = _dal.SinhMaTuDong();
-            return _dal.Them(sp)
-                ? (true, $"Thêm sản phẩm {sp.MaSP} thành công!")
-                : (false, "Thêm sản phẩm thất bại.");
+                sp.MaSP = _dal.SinhMaTuDong();
+                return _dal.Them(sp)
+                    ? (true, $"Thêm sản phẩm {sp.MaSP} thành công!")
+                    : (false, "Thêm sản phẩm thất bại.");
+            }
+            catch (Exception ex)
+            {
+                return (false, "Lỗi CSDL: " + ex.Message);
+            }
         }
 
         public (bool ok, string thongBao) Sua(SanPhamDTO sp)
@@ -29,12 +37,19 @@ namespace GS25Management.BUS
             if (string.IsNullOrWhiteSpace(sp.MaSP))
                 return (false, "Vui lòng chọn sản phẩm cần sửa trên bảng.");
 
-            string loi = KiemTraHopLe(sp, false);
-            if (!string.IsNullOrEmpty(loi)) return (false, loi);
+            try
+            {
+                string loi = KiemTraHopLe(sp, false);
+                if (!string.IsNullOrEmpty(loi)) return (false, loi);
 
-            return _dal.Sua(sp)
-                ? (true, "Cập nhật thông tin sản phẩm thành công!")
-                : (false, "Cập nhật thất bại.");
+                return _dal.Sua(sp)
+                    ? (true, "Cập nhật thông tin sản phẩm thành công!")
+                    : (false, "Cập nhật thất bại.");
+            }
+            catch (Exception ex)
+            {
+                return (false, "Lỗi CSDL: " + ex.Message);
+            }
         }
 
         public (bool ok, string thongBao) Xoa(string maSP)
@@ -48,9 +63,13 @@ namespace GS25Management.BUS
                     ? (true, "Đã xóa sản phẩm thành công!")
                     : (false, "Không thể xóa sản phẩm.");
             }
-            catch (Exception)
+            catch (MySqlException ex) when (ex.Number == 1451)  // con hoa don / phieu nhap tham chieu
             {
                 return (false, "Không thể xóa sản phẩm này vì đã phát sinh dữ liệu hóa đơn / phiếu nhập!");
+            }
+            catch (Exception ex)
+            {
+                return (false, "Lỗi CSDL: " + ex.Message);
             }
         }
 
