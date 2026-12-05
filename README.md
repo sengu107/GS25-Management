@@ -75,7 +75,6 @@ Báo cáo kết thúc môn **Lập trình .NET** — ứng dụng desktop C# Win
 | Tài nguyên | `Resources/GS25_Logo.png` | Logo GS25 hiển thị ở góc trái thanh menu (nhúng vào file exe) |
 | CSDL | `Database/ScriptDB_HeThong_NhanSu.sql` (ở thư mục gốc) | Bảng `NhanVien`, `TaiKhoan` và dữ liệu mẫu |
 | Chung | `Program.cs` | Gọi `frmLogin.ChayUngDung()` để khởi động ứng dụng |
-| Chung | `README.md` (ở thư mục gốc) | Tài liệu dự án |
 
 ### Nguyễn Tự Tiến Đạt
 
