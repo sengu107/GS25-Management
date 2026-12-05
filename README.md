@@ -168,7 +168,3 @@ Mỗi thành viên viết code trong file riêng của mình. Phần Hệ thốn
 | `admin` | `admin123` | Admin | Dùng được tất cả chức năng |
 | `thungan1` | `123456` | Thu ngân | Chỉ bán hàng: không thấy menu Tài khoản, Nhân sự, Kho Hàng; trong POS không xóa / hủy được hóa đơn và không có tab Thống kê |
 | `thungan2` | `123456` | Thu ngân | Tài khoản đã khóa, không đăng nhập được |
-
-## 8. Hình ảnh các chức năng chính
-
-*(Bổ sung ảnh chụp màn hình khi hoàn thiện từng module.)*
