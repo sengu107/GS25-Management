@@ -60,3 +60,5 @@ $RECYCLE.BIN/
 # Logs
 *.log
 LastTermC\#/LastTermC\#/App.config
+CLAUDE.md
+.claude/
