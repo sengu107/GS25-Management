@@ -69,6 +69,9 @@ namespace LastTermC_.GUI
             btnXoaHoaDonHoanSP.Enabled = laAdmin;
             if (!laAdmin) tabControl1.TabPages.Remove(tpThongkebaocao);
         }
+
+        public void ChonTab(bool hoaDon) => tabControl1.SelectedTab = hoaDon ? tpHoaDon : tpBanHang;
+
         private string _soDienThoaiKhachHang = "";
         private void btnXoahoadon_Click(object sender, EventArgs e)
         {

@@ -17,7 +17,14 @@ namespace LastTermC_.GUI
 
         private void quảnLýHoáĐơnToolStripMenuItem_Click(object sender, EventArgs e)
         {
+            MoPOS(hoaDon: true);
+        }
 
+        // Mo form POS (da mo thi dua len truoc) va chuyen toi tab Hoa don hoac Ban hang
+        private void MoPOS(bool hoaDon)
+        {
+            MoForm<frmPOS>();
+            MdiChildren.OfType<frmPOS>().First().ChonTab(hoaDon);
         }
     }
 }

@@ -52,7 +52,7 @@ namespace LastTermC_.GUI
 
             // Them menu POS vao menu Ban Hang
             bánHàngToolStripMenuItem.DropDownItems.Add(
-                new ToolStripMenuItem("POS", null, (s, e) => MoForm<frmPOS>())
+                new ToolStripMenuItem("POS", null, (s, e) => MoPOS(hoaDon: false))
             );
 
             lblNguoiDung = new ToolStripStatusLabel();
