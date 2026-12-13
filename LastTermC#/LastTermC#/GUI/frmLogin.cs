@@ -10,6 +10,8 @@ namespace LastTermC_.GUI
         public frmLogin()
         {
             InitializeComponent();
+            GiaoDien.ApDung(this);
+            GiaoDien.BienHieu(this, lblTieuDe);
         }
 
         // Diem khoi dong: dang nhap -> frmMain; dang xuat thi quay lai man hinh dang nhap

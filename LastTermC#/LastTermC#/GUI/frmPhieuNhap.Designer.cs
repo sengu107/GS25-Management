@@ -314,9 +314,9 @@
             // btnLuuPhieu
             // 
             btnLuuPhieu.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
-            btnLuuPhieu.Location = new Point(485, 768);
+            btnLuuPhieu.Location = new Point(440, 768);
             btnLuuPhieu.Name = "btnLuuPhieu";
-            btnLuuPhieu.Size = new Size(81, 30);
+            btnLuuPhieu.Size = new Size(126, 30);
             btnLuuPhieu.TabIndex = 26;
             btnLuuPhieu.Text = "Lưu phiếu nhập";
             btnLuuPhieu.UseVisualStyleBackColor = true;

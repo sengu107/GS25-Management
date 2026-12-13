@@ -40,10 +40,11 @@ CREATE TABLE TaiKhoan (
 
 -- DỮ LIỆU MẪU 
 INSERT INTO NhanVien (MaNV, HoTen, GioiTinh, NgaySinh, SoDienThoai, DiaChi, ChucVu, CaLamViec) VALUES
-('NV001', 'Lê Minh Dũng', 'Nam', '2004-05-12', '0912345678', 'Hai Bà Trưng, Hà Nội', 'Quản lý', 'Hành chính'),
+('NV001', 'Lê Minh Dũng', 'Nam', '2006-04-20', '0912345678', 'Hai Bà Trưng, Hà Nội', 'Quản lý', 'Hành chính'),
 ('NV002', 'Trần Thị Bích', 'Nữ', '2003-09-20', '0987654321', 'Đống Đa, Hà Nội', 'Thu ngân', 'Ca sáng'),
-('NV003', 'Phạm Quốc Huy', 'Nam', '2002-11-02', '0905111222', 'Cầu Giấy, Hà Nội', 'Thu ngân', 'Ca chiều'),
-('NV004', 'Nguyễn Thu Hà', 'Nữ', '2005-03-15', '0934555666', 'Thanh Xuân, Hà Nội', 'Nhân viên kho', 'Ca tối');
+('NV003', 'Nguyễn Tự Tiến Đạt', 'Nam', '2002-11-02', '0905111222', 'Cầu Giấy, Hà Nội', 'Thu ngân', 'Ca chiều'),
+('NV004', 'Nguyễn Thu Hà', 'Nữ', '2005-03-15', '0934555666', 'Thanh Xuân, Hà Nội', 'Nhân viên kho', 'Ca tối'),
+('NV005', 'Hoàng Kim Sang', 'Nam', '2006-03-15', '0934555666', 'Đan Phượng, Hà Nội', 'Thu Ngân', 'Ca tối');
 
 -- Mật khẩu lưu dạng SHA-256: admin / admin123, thungan1 / 123456, thungan2 / 123456 (đã khóa)
 INSERT INTO TaiKhoan (MaTK, TenDangNhap, MatKhauHash, VaiTro, MaNV, TrangThai) VALUES

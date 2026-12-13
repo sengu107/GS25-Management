@@ -261,6 +261,7 @@ namespace LastTermC_.GUI
             dgvTaiKhoan.Location = new Point(12, 248);
             dgvTaiKhoan.MultiSelect = false;
             dgvTaiKhoan.Name = "dgvTaiKhoan";
+            dgvTaiKhoan.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             dgvTaiKhoan.ReadOnly = true;
             dgvTaiKhoan.RowHeadersVisible = false;
             dgvTaiKhoan.RowHeadersWidth = 51;

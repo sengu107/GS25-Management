@@ -9,6 +9,7 @@ namespace LastTermC_.GUI
         public frmDoiMatKhau()
         {
             InitializeComponent();
+            GiaoDien.ApDung(this);
         }
 
         private void chkHienMatKhau_CheckedChanged(object sender, EventArgs e)

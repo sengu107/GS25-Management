@@ -54,6 +54,7 @@ namespace LastTermC_.GUI
             T frm = new T();
             frm.MdiParent = this;
             frm.WindowState = FormWindowState.Maximized;
+            GiaoDien.ApDung(frm);
             frm.Show();
         }
     }

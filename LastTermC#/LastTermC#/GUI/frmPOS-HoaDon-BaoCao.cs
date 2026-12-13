@@ -191,14 +191,14 @@ namespace LastTermC_.GUI
             _lblTongTien.Font = new Font(
                 "Segoe UI", 15, FontStyle.Bold);
             _lblTongTien.ForeColor = Color.DarkGreen;
-            _lblTongTien.Location = new Point(955, 832);
+            _lblTongTien.Location = new Point(dtvSanPhamtrongHoaDon.Left, dtvSanPhamtrongHoaDon.Bottom + LogicalToDeviceUnits(6));
             _lblTongTien.Text = "Tổng thanh toán: 0 đ";
 
             tpBanHang.Controls.Add(_lblTongTien);
 
             // Label số lượng
             _lblSoLuong.AutoSize = true;
-            _lblSoLuong.Location = new Point(955, 862);
+            _lblSoLuong.Location = new Point(dtvSanPhamtrongHoaDon.Left + 2, dtvSanPhamtrongHoaDon.Bottom + LogicalToDeviceUnits(36));
             _lblSoLuong.Text = "Số mặt hàng: 0";
 
             tpBanHang.Controls.Add(_lblSoLuong);
@@ -259,6 +259,8 @@ namespace LastTermC_.GUI
 
             btnTheNganHang.Click += (_, _) =>
                 ChonPhuongThuc("Thẻ ngân hàng", btnTheNganHang);
+
+            ChonPhuongThuc("Tiền mặt", btnTienMat);     // to dam phuong thuc mac dinh
 
             // Khoảng ngày thống kê mặc định
             dtpTuNgay.Value = new DateTime(

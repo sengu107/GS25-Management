@@ -22,6 +22,7 @@ namespace LastTermC_.GUI
         {
             TaoMenuHeThong();
             PhanQuyen();
+            GiaoDien.ApDung(this);
             base.OnLoad(e);
         }
 
@@ -64,17 +65,8 @@ namespace LastTermC_.GUI
         // Logo GS25 (nhung trong exe) o goc trai thanh menu, thu nho theo chieu cao menu va DPI man hinh
         private void ThemLogo()
         {
-            using Stream? s = typeof(frmMain).Assembly.GetManifestResourceStream("GS25_Logo.png");
-            if (s == null) return;
-
-            using Image goc = Image.FromStream(s);
-            int cao = LogicalToDeviceUnits(24);
-            Bitmap logo = new Bitmap(goc.Width * cao / goc.Height, cao);
-            using (Graphics g = Graphics.FromImage(logo))
-            {
-                g.InterpolationMode = System.Drawing.Drawing2D.InterpolationMode.HighQualityBicubic;
-                g.DrawImage(goc, 0, 0, logo.Width, logo.Height);
-            }
+            Bitmap? logo = GiaoDien.Logo(LogicalToDeviceUnits(30), trang: false);
+            if (logo == null) return;
 
             menuStrip1.Items.Insert(0, new ToolStripLabel
             {
@@ -112,6 +104,8 @@ namespace LastTermC_.GUI
             }
             T frm = new T();
             frm.MdiParent = this;
+            GiaoDien.ApDung(frm);
+            frm.WindowState = FormWindowState.Maximized;
             frm.Show();
         }
 
