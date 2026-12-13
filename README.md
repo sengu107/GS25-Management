@@ -44,14 +44,15 @@ Báo cáo kết thúc môn **Lập trình .NET**: ứng dụng desktop C# WinFor
 
 - **M4 – Danh mục sản phẩm:** bảng `DanhMucSanPham`, thêm / sửa / xóa, tìm kiếm.
 - **M5 – Sản phẩm:** bảng `SanPham`, thêm / sửa / xóa, tìm kiếm, lọc theo danh mục.
-- **M6 – Nhà cung cấp & Nhập hàng:** bảng `NhaCungCap`, `PhieuNhapHang`, `ChiTietPhieuNhap`; lưu phiếu nhập và cộng tồn kho trong cùng một transaction.
+- **M6 – Nhà cung cấp & Nhập hàng:** bảng `NhaCungCap`, `PhieuNhapHang`, `ChiTietPhieuNhap`; lưu phiếu nhập và cộng tồn kho trong cùng một transaction; người lập phiếu tự lấy theo tài khoản đang đăng nhập.
+- **Xử lý lỗi:** mất kết nối CSDL thì báo lỗi bằng tiếng Việt, không làm dừng chương trình; có kết nối lại thì bấm Làm mới để nạp lại dữ liệu.
 - **Đầu ra:** `frmDanhMuc`, `frmSanPham`, `frmNhaCungCap`, `frmPhieuNhap`.
 
 ### Hoàng Kim Sang: Bán hàng & Báo cáo
 
-- **M7 – Bán hàng (POS):** bảng `HoaDonBanHang`, `ChiTietHoaDon`, `MaGiamGia`; giỏ hàng, mã giảm giá, 3 phương thức thanh toán, trừ tồn kho trong transaction (rollback nếu thiếu hàng).
-- **M8 – Quản lý hóa đơn:** tra cứu theo mã hóa đơn, số điện thoại hoặc mã nhân viên; xem chi tiết, in, xóa hoặc hoàn hàng.
-- **M9 – Thống kê & báo cáo:** doanh thu theo khoảng ngày, sản phẩm bán chạy, xuất Excel / CSV.
+- **M7 – Bán hàng (POS):** bảng `HoaDonBanHang`, `ChiTietHoaDon`, `MaGiamGia`; giỏ hàng, mã giảm giá, 3 phương thức thanh toán, trừ tồn kho trong transaction (rollback nếu thiếu hàng), hiển thị tổng thanh toán ngay dưới giỏ hàng.
+- **M8 – Quản lý hóa đơn:** tra cứu theo mã hóa đơn, số điện thoại hoặc mã nhân viên; xem chi tiết, in, xóa hoặc hoàn hàng; chỉ Admin được xóa hóa đơn; mở nhanh từ menu Quản Lý Hoá Đơn.
+- **M9 – Thống kê & báo cáo:** doanh thu theo khoảng ngày, sản phẩm bán chạy, xuất Excel / CSV; chỉ Admin được xem.
 - **Việc chung:** khởi tạo solution, màn hình chính `frmMain` (MDI) và menu Bán Hàng.
 - **Đầu ra:** `frmPOS`, gồm 3 tab: Bán hàng, Hóa đơn, Thống kê - Báo cáo.
 
@@ -91,14 +92,14 @@ Báo cáo kết thúc môn **Lập trình .NET**: ứng dụng desktop C# WinFor
 | DAL | `DAL/SanPhamDAL.cs` | Tra cứu, tìm kiếm / lọc theo danh mục, sinh mã tự động, kiểm tra trùng mã vạch, thêm / sửa / xóa |
 | DAL | `DAL/NhaCungCapDAL.cs` | Tra cứu, tìm kiếm, sinh mã tự động, thêm / sửa / xóa nhà cung cấp |
 | DAL | `DAL/PhieuNhapHangDAL.cs` | Tra cứu phiếu nhập; lưu phiếu trong `MySqlTransaction`, cộng `SoLuongTon` và cập nhật `GiaNhap` |
-| BUS | `BUS/DanhMucSanPhamBUS.cs` | Kiểm tra dữ liệu danh mục trước khi lưu |
-| BUS | `BUS/SanPhamBUS.cs` | Kiểm tra dữ liệu sản phẩm (giá bán ≥ giá nhập, tồn kho không âm, không trùng mã vạch) |
-| BUS | `BUS/NhaCungCapBUS.cs` | Kiểm tra dữ liệu nhà cung cấp (tên, số điện thoại, email) |
-| BUS | `BUS/PhieuNhapHangBUS.cs` | Kiểm tra phiếu nhập (nhà cung cấp, nhân viên, danh sách hàng, số lượng và đơn giá > 0), tính tổng tiền |
+| BUS | `BUS/DanhMucSanPhamBUS.cs` | Kiểm tra dữ liệu danh mục trước khi lưu; báo lỗi CSDL |
+| BUS | `BUS/SanPhamBUS.cs` | Kiểm tra dữ liệu sản phẩm (giá bán ≥ giá nhập, tồn kho không âm, không trùng mã vạch); báo lỗi CSDL, chặn xóa sản phẩm đã có hóa đơn / phiếu nhập |
+| BUS | `BUS/NhaCungCapBUS.cs` | Kiểm tra dữ liệu nhà cung cấp (tên, số điện thoại, email); báo lỗi CSDL, chặn xóa nhà cung cấp đã có phiếu nhập |
+| BUS | `BUS/PhieuNhapHangBUS.cs` | Kiểm tra phiếu nhập (nhà cung cấp, nhân viên, danh sách hàng, số lượng và đơn giá > 0), tính tổng tiền; báo lỗi CSDL |
 | GUI | `GUI/frmDanhMuc` | Quản lý danh mục: thêm / sửa / xóa, tìm kiếm |
-| GUI | `GUI/frmSanPham` | Quản lý sản phẩm: thêm / sửa / xóa, tìm kiếm, lọc theo danh mục |
+| GUI | `GUI/frmSanPham` | Quản lý sản phẩm: thêm / sửa / xóa, tìm kiếm, lọc theo danh mục; Làm mới nạp lại cả danh mục |
 | GUI | `GUI/frmNhaCungCap` | Quản lý nhà cung cấp: thêm / sửa / xóa, tìm kiếm, trạng thái hợp tác |
-| GUI | `GUI/frmPhieuNhap` | Lập phiếu nhập hàng và tra cứu lịch sử phiếu nhập |
+| GUI | `GUI/frmPhieuNhap` | Lập phiếu nhập hàng (tự điền mã nhân viên đang đăng nhập), tra cứu lịch sử phiếu nhập; Làm mới nạp lại nhà cung cấp, sản phẩm và lịch sử |
 | GUI | `GUI/frmMain.KhoHang.cs` | Gắn menu Kho Hàng vào `frmMain` |
 | CSDL | `Database/ScriptDB_KhoHang.sql` (ở thư mục gốc) | Các bảng kho hàng và bán hàng, kèm dữ liệu mẫu |
 
@@ -109,12 +110,12 @@ Báo cáo kết thúc môn **Lập trình .NET**: ứng dụng desktop C# WinFor
 | DTO | `DTO/HoaDonBanHangDTO.cs` | Dữ liệu hóa đơn bán hàng |
 | DTO | `DTO/ChiTietHoaDonDTO.cs` | Dữ liệu chi tiết hóa đơn (thành tiền tính theo số lượng, đơn giá, giảm giá) |
 | DTO | `DTO/MaGiamGiaDTO.cs`, `DTO/GiamGiaDTO.cs` | Dữ liệu mã giảm giá |
-| DAL | `DAL/HoaDonBanHangDAL.cs` | Lập hóa đơn trong transaction (trừ tồn kho và lượt mã giảm giá); tra cứu; xóa hóa đơn, có thể hoàn tồn kho |
+| DAL | `DAL/HoaDonBanHangDAL.cs` | Lập hóa đơn trong transaction (trừ tồn kho và lượt mã giảm giá); tra cứu; xóa hóa đơn, có thể hoàn tồn kho và trả lại lượt mã giảm giá |
 | DAL | `DAL/MaGiamGiaDAL.cs` | Tra cứu, thêm, sửa, xóa mã giảm giá |
 | DAL | `DAL/BaoCaoDAL.cs` | Thống kê doanh thu theo ngày, sản phẩm bán chạy |
 | BUS | `BUS/HoaDonBanHangBUS.cs` | Kiểm tra hóa đơn và mã giảm giá; tính tổng tiền, tiền giảm, thành tiền |
-| GUI | `GUI/frmPOS-HoaDon-BaoCao` | Form `frmPOS` gồm 3 tab: Bán hàng, Hóa đơn, Thống kê - Báo cáo |
-| GUI | `GUI/frmMain.cs`, `frmMain.Designer.cs` | Màn hình chính (MDI) và menu Bán Hàng |
+| GUI | `GUI/frmPOS-HoaDon-BaoCao` | Form `frmPOS` gồm 3 tab: Bán hàng, Hóa đơn, Thống kê - Báo cáo; phân quyền Admin / Thu ngân trong form |
+| GUI | `GUI/frmMain.cs`, `frmMain.Designer.cs` | Màn hình chính (MDI), menu Bán Hàng: POS và Quản Lý Hoá Đơn (mở thẳng tab Hóa đơn) |
 | Chung | `LastTermC#.slnx`, `LastTermC#.csproj`, `App.config`, `.gitignore` | Khởi tạo solution, project và cấu hình |
 
 ## 5. Cấu trúc thư mục dự án
