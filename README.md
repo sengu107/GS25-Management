@@ -130,9 +130,9 @@ GS25-Management/
 │       ├── DTO/
 │       ├── DAL/
 │       ├── BUS/
-│       └── GUI/
+│       ├── GUI/
+│       └── Resources/
 ├── .gitignore
-├── CLAUDE.md
 └── README.md
 ```
 
