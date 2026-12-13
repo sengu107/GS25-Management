@@ -96,8 +96,6 @@ namespace LastTermC_.GUI
 
         private void NapComboBoxDanhMuc()
         {
-            _dangNapCombo = true;
-
             DataTable dtNhap = DanhMucSanPhamBUS.TraCuuDanhMuc("");
             cboDanhMuc.DataSource = dtNhap;
             cboDanhMuc.DisplayMember = "TenDM";
@@ -109,6 +107,8 @@ namespace LastTermC_.GUI
             tatCa["TenDM"] = "-- Tất cả danh mục --";
             dtLoc.Rows.InsertAt(tatCa, 0);
 
+            // bat co sau khi doc CSDL xong: neu doc loi thi bo loc van hoat dong
+            _dangNapCombo = true;
             cboLocDanhMuc.DataSource = dtLoc;
             cboLocDanhMuc.DisplayMember = "TenDM";
             cboLocDanhMuc.ValueMember = "MaDM";
@@ -221,6 +221,7 @@ namespace LastTermC_.GUI
             if (cboLocDanhMuc.Items.Count > 0) cboLocDanhMuc.SelectedIndex = 0;
             AnToan(() =>
             {
+                NapComboBoxDanhMuc();
                 TaiDuLieu();
                 LamMoi();
             });

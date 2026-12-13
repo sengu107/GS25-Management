@@ -197,7 +197,12 @@ namespace LastTermC_.GUI
 
         private void btnLamMoi_Click(object sender, EventArgs e)
         {
-            AnToan(LamMoiFormNhap);
+            AnToan(() =>
+            {
+                NapComboBox();
+                LamMoiFormNhap();
+                TaiLichSuPhieuNhap();
+            });
         }
 
         private void LamMoiFormNhap()

@@ -115,6 +115,7 @@ namespace GS25Management.BUS
             if (tk.MaTK == TaiKhoanHienTai?.MaTK)
             {
                 TaiKhoanHienTai.TenDangNhap = tk.TenDangNhap;
+                TaiKhoanHienTai.MaNV = tk.MaNV;     // hoa don, phieu nhap lay MaNV tu phien dang nhap
                 if (doiMatKhau) TaiKhoanHienTai.MatKhauHash = tk.MatKhauHash;
             }
             return true;
