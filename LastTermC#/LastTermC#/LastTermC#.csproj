@@ -17,6 +17,8 @@
       <ManifestResourceName>LastTermC_.GUI.frmMain.KhoHang</ManifestResourceName>
     </EmbeddedResource>
     <EmbeddedResource Include="Resources\GS25_Logo.png" LogicalName="GS25_Logo.png" />
+    <EmbeddedResource Include="Resources\GS25_BienHieu.png" LogicalName="GS25_BienHieu.png" />
+    <EmbeddedResource Include="Resources\GS25_Icon.png" LogicalName="GS25_Icon.png" />
   </ItemGroup>
 
   <ItemGroup>

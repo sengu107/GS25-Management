@@ -65,7 +65,7 @@ namespace LastTermC_.GUI
         // Logo GS25 (nhung trong exe) o goc trai thanh menu, thu nho theo chieu cao menu va DPI man hinh
         private void ThemLogo()
         {
-            Bitmap? logo = GiaoDien.Logo(LogicalToDeviceUnits(30), trang: false);
+            Bitmap? logo = GiaoDien.Logo(LogicalToDeviceUnits(30));
             if (logo == null) return;
 
             menuStrip1.Items.Insert(0, new ToolStripLabel
