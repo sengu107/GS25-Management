@@ -9,7 +9,7 @@ namespace LastTermC_.GUI
     // Tách riêng file partial để không xung đột Git với thành viên khác.
     public partial class frmMain
     {
-        private ToolStripMenuItem mnuKhoHang = null!;
+        private ToolStripMenuItem mnuKhoHang = null!;   
 
         protected override void OnShown(EventArgs e)
         {
