@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Drawing.Drawing2D;
-using System.Drawing.Imaging;
 using System.IO;
 using System.Runtime.InteropServices;
 using System.Windows.Forms;
@@ -298,7 +297,7 @@ namespace LastTermC_.GUI
         {
             m.BackColor = Nen;
             m.Resize += (s, e) => m.Invalidate();
-            using Bitmap? logo = Logo(m.LogicalToDeviceUnits(110), trang: false);
+            using Bitmap? logo = Logo(m.LogicalToDeviceUnits(110));
             if (logo == null || m.Parent is not Form f) return;
 
             int rong = m.LogicalToDeviceUnits(460), cao = logo.Height + m.LogicalToDeviceUnits(70);
@@ -326,46 +325,35 @@ namespace LastTermC_.GUI
 
         private static readonly Icon IconTrong = TaoIcon(false), IconApp = TaoIcon(true);
 
-        // Icon app: o vuong xanh, so 25 trang cat tu logo
+        // Icon app: anh Resources/GS25_Icon.png (o vuong xanh, so 25 trang)
         private static Icon TaoIcon(bool coHinh)
         {
-            using Bitmap bmp = new Bitmap(coHinh ? 32 : 16, coHinh ? 32 : 16);
-            using Bitmap? logo = coHinh ? Logo(19, trang: true) : null;
-            if (logo != null)
-                using (Graphics g = Graphics.FromImage(bmp))
-                using (GraphicsPath p = BoGoc(new RectangleF(0, 0, 31, 31), 7))
-                using (SolidBrush br = new SolidBrush(Xanh))
-                {
-                    g.SmoothingMode = SmoothingMode.AntiAlias;
-                    g.FillPath(br, p);
-                    int x = (int)(logo.Width * 0.53);
-                    g.DrawImage(logo, new Rectangle(3, 7, 26, 19), new Rectangle(x, 0, logo.Width - x, logo.Height), GraphicsUnit.Pixel);
-                }
+            using Bitmap bmp = (coHinh ? Logo(32, "GS25_Icon.png") : null) ?? new Bitmap(16, 16);
             return Icon.FromHandle(bmp.GetHicon());
         }
 
-        public static Bitmap? Logo(int cao, bool trang)
+        // Doc anh nhung trong exe (thu muc Resources), thu nho theo chieu cao
+        public static Bitmap? Logo(int cao, string ten = "GS25_Logo.png")
         {
-            using Stream? s = typeof(GiaoDien).Assembly.GetManifestResourceStream("GS25_Logo.png");
+            using Stream? s = typeof(GiaoDien).Assembly.GetManifestResourceStream(ten);
             if (s == null) return null;
             using Image goc = Image.FromStream(s);
             Bitmap bmp = new Bitmap(goc.Width * cao / goc.Height, cao);
             using Graphics g = Graphics.FromImage(bmp);
             g.InterpolationMode = InterpolationMode.HighQualityBicubic;
-            using ImageAttributes ia = new ImageAttributes();
-            if (trang) ia.SetColorMatrix(new ColorMatrix { Matrix00 = 0, Matrix11 = 0, Matrix22 = 0, Matrix40 = 1, Matrix41 = 1, Matrix42 = 1 });
-            g.DrawImage(goc, new Rectangle(0, 0, bmp.Width, bmp.Height), 0, 0, goc.Width, goc.Height, GraphicsUnit.Pixel, ia);
+            g.PixelOffsetMode = PixelOffsetMode.HighQuality;
+            g.DrawImage(goc, 0, 0, bmp.Width, bmp.Height);
             return bmp;
         }
 
-        // Them dai bien hieu co logo trang tren dau form dang nhap, day cac control xuong
+        // Them dai bien hieu (anh Resources/GS25_BienHieu.png) tren dau form dang nhap, day cac control xuong
         public static void BienHieu(Form f, Label tieuDe)
         {
             tieuDe.Text = "Đăng nhập";     // logo o tren da co chu GS25
             int cao = f.LogicalToDeviceUnits(96), vach = f.LogicalToDeviceUnits(6);
             f.ClientSize = new Size(f.ClientSize.Width, f.ClientSize.Height + cao);
             foreach (Control c in f.Controls) c.Top += cao;
-            Bitmap? logo = Logo(f.LogicalToDeviceUnits(46), trang: true);
+            Bitmap? logo = Logo(cao - vach, "GS25_BienHieu.png");
             f.Paint += (s, e) =>
             {
                 using SolidBrush br = new SolidBrush(Xanh);
