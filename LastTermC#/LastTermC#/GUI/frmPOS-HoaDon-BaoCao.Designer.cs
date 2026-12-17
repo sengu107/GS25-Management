@@ -207,7 +207,6 @@
             txtSodienthoai.Name = "txtSodienthoai";
             txtSodienthoai.Size = new Size(289, 27);
             txtSodienthoai.TabIndex = 45;
-            txtSodienthoai.TextChanged += textBox1_TextChanged;
             // 
             // lblsodienthoai
             // 

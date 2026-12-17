@@ -26,16 +26,17 @@ namespace LastTermC_.GUI
         private readonly Label _lblTongTien = new();
         private readonly Label _lblSoLuong = new();
 
-        private string _phuongThucThanhToan = "Tiền mặt";
-
-        // Danh sách mã giảm giá đã áp dụng
         private readonly List<string> _danhSachMaGG = new();
         private readonly List<MaGiamGiaDTO> _maGGDaApDung = new();
 
-        // Tổng tiền giảm
+        private TextBox txtDangNhap;
+        private string _soDienThoaiKhachHang = "";
+        private string _phuongThucThanhToan = "Tiền mặt";
+
+        // Tổng số tiền đang được giảm cho hóa đơn hiện tại.
         private decimal _tienGiam = 0;
 
-        // gio hang
+        // Dữ liệu sản phẩm trong giỏ hàng đang thanh toán.
 
         private sealed class CartItem
         {
@@ -48,7 +49,7 @@ namespace LastTermC_.GUI
             public decimal ThanhTien => SoLuong * DonGia;
         }
 
-        // khoi tao
+        // Khởi tạo giao diện và phân quyền khi mở form.
 
         public frmPOS()
         {
@@ -63,7 +64,7 @@ namespace LastTermC_.GUI
             btnXoaTat.Click += (_, _) => XoaSoLuong(true);
             btnXoahoadon.Click += btnXoahoadon_Click;
 
-            // Phan quyen: thu ngan chi ban hang, khong xoa/huy hoa don va khong xem thong ke doanh thu
+            // Phân quyền: thu ngân chỉ được bán hàng, không xóa/hủy hóa đơn và không xem báo cáo doanh thu.
             bool laAdmin = TaiKhoanBUS.TaiKhoanHienTai?.LaAdmin == true;
             btnXoahoadon.Enabled = laAdmin;
             btnXoaHoaDonHoanSP.Enabled = laAdmin;
@@ -72,7 +73,6 @@ namespace LastTermC_.GUI
 
         public void ChonTab(bool hoaDon) => tabControl1.SelectedTab = hoaDon ? tpHoaDon : tpBanHang;
 
-        private string _soDienThoaiKhachHang = "";
         private void btnXoahoadon_Click(object sender, EventArgs e)
         {
             if (dgvDanhsachhoadon.CurrentRow == null)
@@ -220,7 +220,7 @@ namespace LastTermC_.GUI
                 {
                     string so = btn.Text;
 
-                    // 1. Nếu đang nhập TextBox
+                    // 1. Phím số đang được nhập vào ô văn bản đang được chọn.
                     if (txtDangNhap != null && !txtDangNhap.IsDisposed)
                     {
                         int viTri = txtDangNhap.SelectionStart;
@@ -234,19 +234,15 @@ namespace LastTermC_.GUI
                         return;
                     }
 
-                    // 2. Nếu đang chọn ô số lượng trong giỏ hàng
+                    // 2. Phím số đang được nhập trực tiếp vào cột số lượng của giỏ hàng.
                     if (dtvSanPhamtrongHoaDon.CurrentCell != null &&
                         dtvSanPhamtrongHoaDon.CurrentCell.OwningColumn.Name == "SoLuong")
                     {
-                        var cell = dtvSanPhamtrongHoaDon.CurrentCell;
-
-                        string hienTai = cell.Value?.ToString() ?? "";
-
-                        cell.Value = hienTai + so;
+                        TangSoLuong(int.Parse(so));
                         return;
                     }
 
-                    // 3. Mặc định: tăng số lượng sản phẩm
+                    // 3. Mặc định: tăng số lượng của sản phẩm đang chọn.
                     TangSoLuong(int.Parse(so));
                 };
             }
@@ -260,7 +256,7 @@ namespace LastTermC_.GUI
             btnTheNganHang.Click += (_, _) =>
                 ChonPhuongThuc("Thẻ ngân hàng", btnTheNganHang);
 
-            ChonPhuongThuc("Tiền mặt", btnTienMat);     // to dam phuong thuc mac dinh
+            ChonPhuongThuc("Tiền mặt", btnTienMat); // Tô đậm phương thức thanh toán mặc định.
 
             // Khoảng ngày thống kê mặc định
             dtpTuNgay.Value = new DateTime(
@@ -281,14 +277,13 @@ namespace LastTermC_.GUI
         }
 
         // =========================================================
-        // GÁN SỰ KIỆN
+        // GÁN SỰ KIỆN CHO CÁC NÚT VÀ BẢNG DỮ LIỆU
         // =========================================================
-        private TextBox txtDangNhap = null;
         private void GanSuKien()
         {
             Load += (_, _) => TaiDanhSachSanPham();
 
-            // M7 - Bán hàng
+            // Chức năng M7: Bán hàng và thanh toán POS.
             btnTimKiem.Click += (_, _) =>
                 TaiDanhSachSanPham(txtTimKiemSP.Text.Trim());
 
@@ -318,7 +313,7 @@ namespace LastTermC_.GUI
             btnMaGiamGia.Click += (_, _) =>
                 ApDungMaGiamGia();
 
-            // M8 - Hóa đơn
+            // Chức năng M8: Tra cứu, hủy và in hóa đơn.
             btnTraCuuHoaDon.Click += (_, _) =>
                 TraCuuHoaDon();
 
@@ -342,7 +337,7 @@ namespace LastTermC_.GUI
             };
             
 
-            // M9 - Thống kê
+            // Chức năng M9: Thống kê và xuất báo cáo.
             btnThongKe.Click += (_, _) => ThongKe();
 
             // Thống kê ngày
@@ -383,7 +378,7 @@ namespace LastTermC_.GUI
         // M7 - BÁN HÀNG (POS)
         // =========================================================
 
-        // Tải danh sách sản phẩm
+        // Tải danh sách sản phẩm hoặc lọc theo từ khóa nhập vào.
 
         private void TaiDanhSachSanPham(string tuKhoa = "")
         {
@@ -423,7 +418,7 @@ namespace LastTermC_.GUI
                 );
             }
         }
-        // Thêm sản phẩm vào giỏ hàng
+        // Thêm sản phẩm đang chọn vào giỏ hàng và kiểm tra tồn kho.
         private void ThemSanPhamDangChon()
         {
             if (dtvSanPhamtrongKhoHang.CurrentRow == null)
@@ -496,7 +491,7 @@ namespace LastTermC_.GUI
             CapNhatTongTien();
         }
 
-        // Xóa sản phẩm khỏi giỏ hàng
+        // Xóa sản phẩm khỏi giỏ hàng theo dòng đang chọn.
         private void XoaSanPhamDangChon()
         {
             if (dtvSanPhamtrongHoaDon.CurrentRow == null ||
@@ -515,8 +510,8 @@ namespace LastTermC_.GUI
             }
         }
 
-        // Nhập số lượng bằng bàn phím số
-        private void TangSoLuong(int chu_so)
+        // Nhập số lượng mới bằng các nút số trên giao diện POS.
+        private void TangSoLuong(int chuSo)
         {
             if (dtvSanPhamtrongHoaDon.CurrentRow == null ||
                 _gioHang.Count == 0)
@@ -531,7 +526,7 @@ namespace LastTermC_.GUI
             var item = _gioHang[idx];
 
             int soLuongMoi =
-                item.SoLuong * 10 + chu_so;
+                item.SoLuong * 10 + chuSo;
 
             if (soLuongMoi > item.TonKho)
             {
@@ -545,7 +540,7 @@ namespace LastTermC_.GUI
             }
 
             if (soLuongMoi <= 0)
-                soLuongMoi = chu_so;
+                soLuongMoi = chuSo;
 
             item.SoLuong = soLuongMoi;
 
@@ -553,7 +548,7 @@ namespace LastTermC_.GUI
             CapNhatTongTien();
         }
 
-        // Chọn phương thức thanh toán
+        // Chọn phương thức thanh toán và cập nhật trạng thái nút.
         private void ChonPhuongThuc(
             string phuongThuc,
             Button buttonDuocChon)
@@ -848,9 +843,8 @@ namespace LastTermC_.GUI
 
             if (ok)
             {
-                // DAL đã xử lý trừ lượt mã giảm giá
-                // trong transaction khi lập hóa đơn.
-                // Không trừ lượt sử dụng ở đây lần nữa.
+                // DAL đã trừ lượt sử dụng mã giảm giá trong cùng transaction
+                // với khi lập hóa đơn. Không thực hiện trừ lượt lần thứ hai ở đây.
 
                 MessageBox.Show(
                     $"Thanh toán thành công!\nTổng: {hd.ThanhTien:N0} đ",
@@ -898,7 +892,7 @@ namespace LastTermC_.GUI
         // M8 - QUẢN LÝ HÓA ĐƠN
         // =========================================================
 
-        // Tra cứu hóa đơn
+        // Tra cứu hóa đơn theo mã, số điện thoại hoặc nhân viên.
         private void TraCuuHoaDon()
         {
             string tuKhoa =
@@ -916,7 +910,7 @@ namespace LastTermC_.GUI
             }
         }
 
-        // Xem chi tiết hóa đơn đang chọn
+        // Xem chi tiết hóa đơn đang được chọn trong danh sách.
         private void XemChiTietHoaDon()
         {
             if (dgvDanhsachhoadon.CurrentRow == null)
@@ -983,7 +977,7 @@ namespace LastTermC_.GUI
                 {
                     foreach (DataRow row in dt.Rows)
                     {
-                        // DAL cần trả về cột TenSP
+                        // TenSP là dữ liệu tên sản phẩm được DAL cung cấp.
                         string ten =
                             row["TenSP"]?.ToString() ?? "";
 
@@ -1042,7 +1036,7 @@ namespace LastTermC_.GUI
             }
         }
 
-        // Hủy hóa đơn và hoàn tồn kho
+        // Hủy hóa đơn đã thanh toán và hoàn số lượng sản phẩm về kho.
         private void HuyHoaDon()
         {
             if (dgvDanhsachhoadon.CurrentRow == null)
@@ -1143,7 +1137,7 @@ namespace LastTermC_.GUI
 
         private void ThongKe()
         {
-            // Lấy ngày bắt đầu và ngày kết thúc
+            // Chuẩn hóa hai mốc ngày để lấy dữ liệu trong khoảng cần thống kê.
             DateTime tuNgay = dtpTuNgay.Value.Date;
             DateTime denNgay = dtpDenNgay.Value.Date;
 
@@ -1160,7 +1154,7 @@ namespace LastTermC_.GUI
 
             try
             {
-                // Báo cáo đã được tách sang BaoCaoDAL
+                // Lấy dữ liệu thống kê từ lớp DAL chuyên trách báo cáo.
                 DataTable dtDT =
                     BaoCaoDAL.ThongKeDoanhThu(
                         tuNgay,
@@ -1172,36 +1166,36 @@ namespace LastTermC_.GUI
                         denNgay,
                         10);
 
-                // Hiển thị dữ liệu
+                // Đưa dữ liệu doanh thu và top sản phẩm lên các bảng.
                 dgvDoanhThu.DataSource = dtDT;
                 dgvTopSanPham.DataSource = dtTop;
 
-                // Tổng doanh thu
+                // Tính tổng doanh thu trong khoảng thời gian đã chọn.
                 decimal tongDT =
                     dtDT.Rows.Count > 0
                     ? dtDT.AsEnumerable()
                         .Sum(r => Convert.ToDecimal(r["DoanhThu"]))
                     : 0;
 
-                // Số hóa đơn
+                // Tính tổng số hóa đơn trong khoảng thời gian đã chọn.
                 int soHD =
                     dtDT.Rows.Count > 0
                     ? dtDT.AsEnumerable()
                         .Sum(r => Convert.ToInt32(r["SoHoaDon"]))
                     : 0;
 
-                // Giá trị trung bình hóa đơn
+                // Tính giá trị trung bình của mỗi hóa đơn.
                 decimal trungBinh =
                     soHD > 0 ? tongDT / soHD : 0;
 
-                // Tổng số sản phẩm đã bán trong danh sách Top
+                // Tính tổng số lượng sản phẩm có trong danh sách bán chạy.
                 int soDaBan =
                     dtTop.Rows.Count > 0
                     ? dtTop.AsEnumerable()
                         .Sum(r => Convert.ToInt32(r["TongSoLuong"]))
                     : 0;
 
-                // Cập nhật các Label
+                // Cập nhật các chỉ số tổng hợp lên giao diện.
                 lblsotongdoanhthu.Text =
                     tongDT.ToString("N0") + " đ";
 
@@ -1255,14 +1249,14 @@ namespace LastTermC_.GUI
             {
                 var sb = new StringBuilder();
 
-                // Header
+                // Ghi dòng tiêu đề cột của bảng doanh thu.
                 sb.AppendLine(
                     string.Join(",",
                         dgvDoanhThu.Columns
                         .Cast<DataGridViewColumn>()
                         .Select(c => $"\"{c.HeaderText}\"")));
 
-                // Dữ liệu
+                // Ghi từng dòng dữ liệu doanh thu, bỏ qua dòng mới trống.
                 foreach (DataGridViewRow row in dgvDoanhThu.Rows)
                 {
                     if (!row.IsNewRow)
@@ -1330,7 +1324,7 @@ namespace LastTermC_.GUI
             {
                 if (dlg.FilterIndex == 1)
                 {
-                    // Xuất CSV UTF-8 BOM
+                    // Xuất CSV với UTF-8 BOM để Excel hiển thị đúng tiếng Việt.
                     var sb = new StringBuilder();
 
                     sb.AppendLine(
@@ -1358,7 +1352,7 @@ namespace LastTermC_.GUI
                 }
                 else
                 {
-                    // Xuất HTML để Excel mở dưới dạng bảng tính
+                    // Xuất HTML để Excel có thể mở và hiển thị dưới dạng bảng tính.
                     var sb = new StringBuilder();
 
                     sb.AppendLine(
@@ -1367,7 +1361,7 @@ namespace LastTermC_.GUI
                     sb.AppendLine(
                         $"<h2>Báo cáo doanh thu {dtpTuNgay.Value:dd/MM/yyyy} – {dtpDenNgay.Value:dd/MM/yyyy}</h2>");
 
-                    // Bảng doanh thu
+                    // Tạo bảng doanh thu theo ngày.
                     sb.AppendLine(
                         "<h3>Doanh thu theo ngày</h3>");
 
@@ -1400,7 +1394,7 @@ namespace LastTermC_.GUI
 
                     sb.AppendLine("</table><br/>");
 
-                    // Bảng Top sản phẩm
+                    // Tạo bảng các sản phẩm bán chạy.
                     sb.AppendLine(
                         "<h3>Top sản phẩm bán chạy</h3>");
 
@@ -1456,9 +1450,5 @@ namespace LastTermC_.GUI
             }
         }
 
-        private void textBox1_TextChanged(object sender, EventArgs e)
-        {
-
-        }
     }
 }
