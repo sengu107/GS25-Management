@@ -30,10 +30,10 @@ namespace LastTermC_.GUI
                 new ToolStripMenuItem("Quản Lý Nhập Hàng", null, (s, e) => MoFormKhoHang<frmPhieuNhap>()),
             });
 
-            // Chèn menu Kho Hàng vào thanh menu chính
+            // Chèn menu Kho Hàng vào thanh menu chính.
             menuStrip1.Items.Add(mnuKhoHang);
 
-            // Phân quyền: chỉ Admin mới được quản lý Kho hàng (nếu Thu ngân cũng được xem thì bỏ dòng dưới)
+            // Chỉ Admin được xem Kho hàng.
             TaiKhoanDTO? tk = TaiKhoanBUS.TaiKhoanHienTai;
             if (tk != null)
             {

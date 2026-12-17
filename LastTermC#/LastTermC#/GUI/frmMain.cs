@@ -26,5 +26,11 @@ namespace LastTermC_.GUI
             MoForm<frmPOS>();
             MdiChildren.OfType<frmPOS>().First().ChonTab(hoaDon);
         }
+
+        private void MoBaoCao()
+        {
+            MoForm<frmPOS>();
+            MdiChildren.OfType<frmPOS>().First().ChonTabBaoCao();
+        }
     }
 }

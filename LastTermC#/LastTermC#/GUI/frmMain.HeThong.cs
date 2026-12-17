@@ -51,10 +51,15 @@ namespace LastTermC_.GUI
             menuStrip1.Items.Insert(1, mnuNhanSu);
             ThemLogo();
 
-            // Them menu POS vao menu Ban Hang
+            // Thêm POS và Báo cáo vào menu Bán Hàng.
             bánHàngToolStripMenuItem.DropDownItems.Add(
                 new ToolStripMenuItem("POS", null, (s, e) => MoPOS(hoaDon: false))
             );
+
+            ToolStripMenuItem mnuBaoCao = new ToolStripMenuItem("Thống kê - Báo cáo", null, (s, e) => MoBaoCao());
+            bánHàngToolStripMenuItem.DropDownItems.Add(mnuBaoCao);
+
+            mnuBaoCao.Visible = TaiKhoanBUS.TaiKhoanHienTai?.LaAdmin == true;
 
             lblNguoiDung = new ToolStripStatusLabel();
             StatusStrip status = new StatusStrip();

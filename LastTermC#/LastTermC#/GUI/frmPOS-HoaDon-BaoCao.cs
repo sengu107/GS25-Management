@@ -73,6 +73,9 @@ namespace LastTermC_.GUI
 
         public void ChonTab(bool hoaDon) => tabControl1.SelectedTab = hoaDon ? tpHoaDon : tpBanHang;
 
+        // Chuyển form POS sang tab Thống kê - Báo cáo.
+        public void ChonTabBaoCao() => tabControl1.SelectedTab = tpThongkebaocao;
+
         private void btnXoahoadon_Click(object sender, EventArgs e)
         {
             if (dgvDanhsachhoadon.CurrentRow == null)
