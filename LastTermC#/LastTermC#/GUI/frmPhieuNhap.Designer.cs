@@ -265,6 +265,7 @@
             dgvPhieuNhap.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvPhieuNhap.Size = new Size(669, 312);
             dgvPhieuNhap.TabIndex = 21;
+            dgvPhieuNhap.CellClick += dgvPhieuNhap_CellClick;
             // 
             // lblChiTietLichSu
             // 
