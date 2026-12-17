@@ -184,3 +184,14 @@ GRANT ALL PRIVILEGES ON GS25.* TO 'gs25app'@'localhost';
 | `admin` | `admin123` | Admin | Dùng được tất cả chức năng |
 | `thungan1` | `123456` | Thu ngân | Chỉ bán hàng và tra cứu hóa đơn; không xóa được hóa đơn, không xem được thống kê, kho hàng, nhân sự và tài khoản |
 | `thungan2` | `123456` | Thu ngân | Tài khoản đã khóa, dùng để thử thông báo khi đăng nhập |
+## 8. Bảng mã giảm giá demo
+
+| Mã | Tên | Loại | Giảm | Đơn tối thiểu | Giảm tối đa | Số lượng |
+|---|---|---|---|---|---|---|
+| `GS25SALE10` | Giảm 10% | PhanTram | 10% | 50.000đ | 30.000đ | 100 |
+| `GS25SALE20` | Giảm 20% | PhanTram | 20% | 100.000đ | 50.000đ | 50 |
+| `GS25GIAM15K` | Giảm 15.000đ | SoTien | 15.000đ | 50.000đ | 15.000đ | 100 |
+| `GS25GIAM30K` | Giảm 30.000đ | SoTien | 30.000đ | 150.000đ | 30.000đ | 50 |
+| `NEWCUSTOMER` | Ưu đãi khách hàng mới | PhanTram | 15% | 80.000đ | 25.000đ | 200 |
+
+Hiệu lực: 01/01/2026 đến 31/12/2027. Tất cả đang hoạt động.

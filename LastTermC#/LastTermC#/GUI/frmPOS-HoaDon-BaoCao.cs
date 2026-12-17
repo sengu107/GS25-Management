@@ -57,8 +57,12 @@ namespace LastTermC_.GUI
             TaiTatCaHoaDon();
             CauHinhGiaoDienPOS();
             GanSuKien();
+
+            // Bàn phím số chỉ nhập vào ô đang được bấm/focus.
             txtTimKiemSP.Enter += (_, _) => txtDangNhap = txtTimKiemSP;
+            txtTimKiemSP.Click += (_, _) => txtDangNhap = txtTimKiemSP;
             txtSodienthoai.Enter += (_, _) => txtDangNhap = txtSodienthoai;
+            txtSodienthoai.Click += (_, _) => txtDangNhap = txtSodienthoai;
             btnSodienthoai.Click += btnSodienthoai_Click;
             btnXoamotso.Click += (_, _) => XoaSoLuong(false);
             btnXoaTat.Click += (_, _) => XoaSoLuong(true);
@@ -120,26 +124,30 @@ namespace LastTermC_.GUI
         }
         private void XoaSoLuong(bool xoaHet)
         {
-            if (dtvSanPhamtrongHoaDon.CurrentCell == null ||
-                dtvSanPhamtrongHoaDon.CurrentCell.OwningColumn.Name != "SoLuong")
+            // C và ⌫ hoạt động trên dòng giỏ hàng đang được chọn,
+            // không phụ thuộc vào ô số lượng đang trở thành ô hiện hành.
+            if (dtvSanPhamtrongHoaDon.CurrentRow == null ||
+                _gioHang.Count == 0)
                 return;
 
-            int idx = dtvSanPhamtrongHoaDon.CurrentCell.RowIndex;
+            int idx = dtvSanPhamtrongHoaDon.CurrentRow.Index;
 
             if (idx < 0 || idx >= _gioHang.Count)
                 return;
 
             var item = _gioHang[idx];
 
-            string hienTai = item.SoLuong.ToString();
-
-            string moi = xoaHet
-                ? "0"
-                : (hienTai.Length > 1
-                    ? hienTai.Substring(0, hienTai.Length - 1)
-                    : "0");
-
-            item.SoLuong = int.Parse(moi);
+            if (xoaHet)
+            {
+                item.SoLuong = 0;
+            }
+            else
+            {
+                string soLuongHienTai = item.SoLuong.ToString();
+                item.SoLuong = soLuongHienTai.Length > 1
+                    ? int.Parse(soLuongHienTai.Substring(0, soLuongHienTai.Length - 1))
+                    : 0;
+            }
 
             _cartSource.ResetBindings(false);
             CapNhatTongTien();
@@ -223,8 +231,10 @@ namespace LastTermC_.GUI
                 {
                     string so = btn.Text;
 
-                    // 1. Phím số đang được nhập vào ô văn bản đang được chọn.
-                    if (txtDangNhap != null && !txtDangNhap.IsDisposed)
+                    // 1. Nếu ô tìm kiếm hoặc ô SĐT vừa được kích hoạt,
+                    // bàn phím cảm ứng sẽ tiếp tục nhập số vào ô đó.
+                    if (txtDangNhap != null &&
+                        !txtDangNhap.IsDisposed)
                     {
                         int viTri = txtDangNhap.SelectionStart;
 
@@ -237,9 +247,9 @@ namespace LastTermC_.GUI
                         return;
                     }
 
-                    // 2. Phím số đang được nhập trực tiếp vào cột số lượng của giỏ hàng.
-                    if (dtvSanPhamtrongHoaDon.CurrentCell != null &&
-                        dtvSanPhamtrongHoaDon.CurrentCell.OwningColumn.Name == "SoLuong")
+                    // 2. Nếu đang chọn dòng trong giỏ hàng, bàn phím số sẽ nhập số lượng.
+                    if (dtvSanPhamtrongHoaDon.CurrentRow != null &&
+                        _gioHang.Count > 0)
                     {
                         TangSoLuong(int.Parse(so));
                         return;
@@ -288,7 +298,11 @@ namespace LastTermC_.GUI
 
             // Chức năng M7: Bán hàng và thanh toán POS.
             btnTimKiem.Click += (_, _) =>
+            {
+                txtDangNhap = txtTimKiemSP;
+                txtTimKiemSP.Focus();
                 TaiDanhSachSanPham(txtTimKiemSP.Text.Trim());
+            };
 
             txtTimKiemSP.KeyDown += (_, e) =>
             {
@@ -301,11 +315,17 @@ namespace LastTermC_.GUI
                 }
             };
 
-            dtvSanPhamtrongKhoHang.CellDoubleClick +=
-                (_, _) => ThemSanPhamDangChon();
+            dtvSanPhamtrongKhoHang.CellDoubleClick += (_, _) =>
+            {
+                txtDangNhap = null;
+                ThemSanPhamDangChon();
+            };
 
             btnThemSP.Click += (_, _) =>
+            {
+                txtDangNhap = null;
                 ThemSanPhamDangChon();
+            };
 
             btnXoaSP.Click += (_, _) =>
                 XoaSanPhamDangChon();
@@ -325,6 +345,11 @@ namespace LastTermC_.GUI
 
             btnInHoaDon.Click += (_, _) =>
                 InHoaDon();
+
+            dtvSanPhamtrongHoaDon.SelectionChanged += (_, _) =>
+            {
+                txtDangNhap = null;
+            };
 
             dgvDanhsachhoadon.SelectionChanged += (_, _) =>
             {
