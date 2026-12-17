@@ -50,9 +50,10 @@ Báo cáo kết thúc môn **Lập trình .NET**: ứng dụng desktop C# WinFor
 
 ### Hoàng Kim Sang: Bán hàng & Báo cáo
 
-- **M7 – Bán hàng (POS):** bảng `HoaDonBanHang`, `ChiTietHoaDon`, `MaGiamGia`; giỏ hàng, mã giảm giá, 3 phương thức thanh toán, trừ tồn kho trong transaction (rollback nếu thiếu hàng), hiển thị tổng thanh toán ngay dưới giỏ hàng.
+- **M7 – Bán hàng (POS):** bảng `HoaDonBanHang`, `ChiTietHoaDon`, `MaGiamGia`; giỏ hàng, mã giảm giá (xem mục 8), 3 phương thức thanh toán, trừ tồn kho trong transaction (rollback nếu thiếu hàng), hiển thị tổng thanh toán ngay dưới giỏ hàng.
+- **Bàn phím số trên màn hình POS:** bấm vào ô tìm kiếm hoặc ô số điện thoại thì số được nhập vào ô đó; chọn một dòng trong giỏ hàng thì số được nhập vào số lượng của dòng đó (không vượt tồn kho); nút ⌫ xóa chữ số cuối, nút C đưa số lượng về 0.
 - **M8 – Quản lý hóa đơn:** tra cứu theo mã hóa đơn, số điện thoại hoặc mã nhân viên; xem chi tiết, in, xóa hoặc hoàn hàng; chỉ Admin được xóa hóa đơn; mở nhanh từ menu Quản Lý Hoá Đơn.
-- **M9 – Thống kê & báo cáo:** doanh thu theo khoảng ngày, sản phẩm bán chạy, xuất Excel / CSV; chỉ Admin được xem.
+- **M9 – Thống kê & báo cáo:** doanh thu theo khoảng ngày, sản phẩm bán chạy, xuất Excel / CSV; chỉ Admin được xem; mở nhanh từ menu Bán Hàng → Thống kê - Báo cáo (menu này ẩn với Thu ngân).
 - **Việc chung:** khởi tạo solution, màn hình chính `frmMain` (MDI) và menu Bán Hàng.
 - **Đầu ra:** `frmPOS`, gồm 3 tab: Bán hàng, Hóa đơn, Thống kê - Báo cáo.
 
@@ -115,7 +116,8 @@ Báo cáo kết thúc môn **Lập trình .NET**: ứng dụng desktop C# WinFor
 | DAL | `DAL/BaoCaoDAL.cs` | Thống kê doanh thu theo ngày, sản phẩm bán chạy |
 | BUS | `BUS/HoaDonBanHangBUS.cs` | Kiểm tra hóa đơn và mã giảm giá; tính tổng tiền, tiền giảm, thành tiền |
 | GUI | `GUI/frmPOS-HoaDon-BaoCao` | Form `frmPOS` gồm 3 tab: Bán hàng, Hóa đơn, Thống kê - Báo cáo; phân quyền Admin / Thu ngân trong form |
-| GUI | `GUI/frmMain.cs`, `frmMain.Designer.cs` | Màn hình chính (MDI), menu Bán Hàng: POS và Quản Lý Hoá Đơn (mở thẳng tab Hóa đơn) |
+| GUI | `GUI/frmMain.cs`, `frmMain.Designer.cs` | Màn hình chính (MDI), menu Bán Hàng: POS, Quản Lý Hoá Đơn (mở thẳng tab Hóa đơn) và Thống kê - Báo cáo (mở thẳng tab Thống kê, chỉ Admin) |
+| CSDL | `Database/ScriptDB_KhoHang.sql` (phần bán hàng) | Bảng `HoaDonBanHang`, `ChiTietHoaDon`, `MaGiamGia` và 5 mã giảm giá mẫu |
 | Chung | `LastTermC#.slnx`, `LastTermC#.csproj`, `App.config`, `.gitignore` | Khởi tạo solution, project và cấu hình |
 
 ## 5. Cấu trúc thư mục dự án
@@ -184,14 +186,17 @@ GRANT ALL PRIVILEGES ON GS25.* TO 'gs25app'@'localhost';
 | `admin` | `admin123` | Admin | Dùng được tất cả chức năng |
 | `thungan1` | `123456` | Thu ngân | Chỉ bán hàng và tra cứu hóa đơn; không xóa được hóa đơn, không xem được thống kê, kho hàng, nhân sự và tài khoản |
 | `thungan2` | `123456` | Thu ngân | Tài khoản đã khóa, dùng để thử thông báo khi đăng nhập |
-## 8. Bảng mã giảm giá demo
 
-| Mã | Tên | Loại | Giảm | Đơn tối thiểu | Giảm tối đa | Số lượng |
+## 8. Mã giảm giá demo
+
+Trên tab Bán hàng, gõ một mã trong bảng dưới vào ô mã giảm giá rồi bấm nút **Nhập Mã Giảm Giá**. Dữ liệu có sẵn trong `ScriptDB_KhoHang.sql`.
+
+| Mã | Tên | Loại | Giảm | Đơn tối thiểu | Giảm tối đa | Số lượt |
 |---|---|---|---|---|---|---|
-| `GS25SALE10` | Giảm 10% | PhanTram | 10% | 50.000đ | 30.000đ | 100 |
-| `GS25SALE20` | Giảm 20% | PhanTram | 20% | 100.000đ | 50.000đ | 50 |
-| `GS25GIAM15K` | Giảm 15.000đ | SoTien | 15.000đ | 50.000đ | 15.000đ | 100 |
-| `GS25GIAM30K` | Giảm 30.000đ | SoTien | 30.000đ | 150.000đ | 30.000đ | 50 |
-| `NEWCUSTOMER` | Ưu đãi khách hàng mới | PhanTram | 15% | 80.000đ | 25.000đ | 200 |
+| `GS25SALE10` | Giảm 10% | Phần trăm | 10% | 50.000đ | 30.000đ | 100 |
+| `GS25SALE20` | Giảm 20% | Phần trăm | 20% | 100.000đ | 50.000đ | 50 |
+| `GS25GIAM15K` | Giảm 15.000đ | Số tiền | 15.000đ | 50.000đ | 15.000đ | 100 |
+| `GS25GIAM30K` | Giảm 30.000đ | Số tiền | 30.000đ | 150.000đ | 30.000đ | 50 |
+| `NEWCUSTOMER` | Ưu đãi khách hàng mới | Phần trăm | 15% | 80.000đ | 25.000đ | 200 |
 
-Hiệu lực: 01/01/2026 đến 31/12/2027. Tất cả đang hoạt động.
+Hiệu lực từ 01/01/2026 đến 31/12/2027, tất cả đang hoạt động. Mỗi hóa đơn thanh toán thành công trừ 1 lượt của mã đã dùng; xóa hóa đơn thì lượt đó được trả lại.
